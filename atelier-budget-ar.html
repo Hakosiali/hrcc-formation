@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة ميزانية الخدمات الاجتماعية</title>
+<meta name="claude:search" content="ورشة تطبيقية رقمية باللغة العربية: يعدّ كل فوج الميزانية السنوية للخدمات الاجتماعية لمؤسسة، بندًا بندًا، مع مراقبة فورية ونقطة آلية على 40. لوحة متابعة للمكوّن تقارن الأفواج وتحدد الترتيب. Atelier budget des œuvres sociales, version arabe, formation comité de participation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141b27);--ink:light-dark(#1d2633,#e7ebf1);--mut:light-dark(#5b6576,#9aa5b5);--navy:#24324A;--or:#F08A24;--panel:light-dark(#f3f5f8,#1d2738);--line:light-dark(#d9dee6,#2e3a4f);--ok:light-dark(#1f8a4c,#4cc283);--bad:light-dark(#c63b3b,#ff7b7b);--warn:light-dark(#b8660f,#f3a64c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Cairo,Tahoma,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:22px}.bars i{width:5px;border-radius:3px;display:block}
+nav{display:flex;gap:6px;margin-inline-start:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--or)}
+.hero{background:var(--navy);color:#fff;padding:18px 0 26px}
+.hero h1{font-size:clamp(26px,4.2vw,40px);font-weight:700}
+.hero p{color:#c9d1dd;margin:8px 0 0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:700;color:#fff}.kpi span{font-size:13px;color:#c9d1dd}
+.status{font-size:13px;color:#c9d1dd;margin-top:10px}
+main{padding:22px 0 60px}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:64px;resize:vertical}
+input[inputmode=numeric]{direction:ltr;text-align:right}
+.btn{background:var(--or);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;min-height:44px}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:12px;display:grid;gap:14px}
+@media(max-width:900px){.side{position:static}}
+.rub{border-top:1px solid var(--line);padding:14px 0}
+.rub:first-child{border-top:0}
+.rub h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rub h3 small{font-weight:500;color:var(--mut);font-size:13px}
+.rf{display:grid;grid-template-columns:150px 120px 140px minmax(0,1fr);gap:10px;margin-top:8px}
+.rf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+@media(max-width:700px){.rf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rf2{grid-template-columns:minmax(0,1fr)}}
+.tot{font-weight:700;align-self:center;font-size:16px}
+.hint{font-size:13px;margin-top:6px}
+.hint.bad{color:var(--bad)}.hint.warn{color:var(--warn)}.hint.ok{color:var(--ok)}
+.gauge{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.gauge i{display:block;height:100%;background:var(--ok)}
+.big{font-size:28px;font-weight:700}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.sc b{text-align:end}
+.alert{font-size:14px;padding:8px 10px;border-radius:8px;background:light-dark(#fdecec,#3a2224);color:var(--bad);margin-top:6px}
+.note{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--or);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:start;padding:9px 10px;font-weight:600;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:end;white-space:nowrap}
+.rank1 td{background:light-dark(#fff4e6,#33281a)}
+dialog{border:0;border-radius:14px;padding:20px;max-width:420px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="bars"><i style="height:10px;background:#7aa8d8"></i><i style="height:16px;background:#5bb6a5"></i><i style="height:22px;background:#f6b45a"></i><i style="height:13px;background:#e0464f"></i></span>HRCC · ورشة الخدمات الاجتماعية</div>
+  <nav><a href="#groupe" id="navG">فضاء الفوج</a><a href="#formateur" id="navF">فضاء المكوّن</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1 id="heroTitle">أعدّوا ميزانية الخدمات الاجتماعية</h1>
+  <p id="heroSub"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="status" id="status">جارٍ الاتصال بالفضاء المشترك…</div>
+</div></section>
+
+<main><div class="wrap">
+
+  <!-- فضاء الفوج -->
+  <section id="vG">
+    <div class="card row" id="pick">
+      <div style="flex:1 1 180px"><label for="gSel">فوجكم</label><select id="gSel"></select></div>
+      <div style="flex:2 1 240px"><label for="gRap">اسم المقرر</label><input id="gRap" autocomplete="off"></div>
+      <div style="flex:1 1 140px"><span class="note" id="saveSt"></span></div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <div class="card" id="rubs"></div>
+
+        <div class="card" style="margin-top:16px">
+          <h2 style="font-size:20px">أنشطة مبتكرة</h2>
+          <p class="note">اقترحوا حتى ثلاثة أنشطة خارج القائمة، مع تقدير مبلغها وتعليلها.</p>
+          <div id="inno"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2 style="font-size:20px">الاحتياطي والقرار الجماعي</h2>
+          <div class="rf2">
+            <div><label for="res">احتياطي للطوارئ (دج)</label><input id="res" inputmode="numeric"></div>
+            <div><label for="dec">القرار الجماعي بشأن الفارق</label>
+              <select id="dec"><option value="">— اختاروا —</option><option value="Ajustement des montants">تعديل المبالغ</option><option value="Réserve pour imprévus">احتياطي للطوارئ</option><option value="Création d’action">إحداث نشاط</option><option value="Autre">أخرى</option></select></div>
+          </div>
+          <div style="margin-top:10px"><label for="decTxt">تعليل القرار</label><textarea id="decTxt"></textarea></div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn" id="submit">المصادقة وتسليم ميزانيتنا</button>
+            <span class="note" id="subSt"></span>
+          </div>
+          <div id="sendBox" class="hide" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+            <h3 style="font-size:17px">أرسلوا نتيجتكم إلى المكوّن</h3>
+            <p class="note">تتضمن الرسالة ميزانيتكم كاملة في شكل رمز. أرسلوها كما هي دون تعديل.</p>
+            <div class="row"><a class="btn" id="waBtn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">إرسال إلى المكوّن (واتساب)</a>
+            <button class="btn sec" id="cpBtn">نسخ الرسالة</button><a class="btn sec" id="mlBtn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">إرسال بالبريد الإلكتروني</a></div>
+            <label for="codeTxt" style="margin-top:10px">الرسالة المراد إرسالها (انسخوها إذا لم تعمل الأزرار)</label>
+            <textarea id="codeTxt" readonly style="min-height:90px;font-size:12px"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <div class="note">الميزانية المستعملة</div>
+          <div class="big" id="sTot">0 دج</div>
+          <div class="gauge"><i id="sGauge" style="width:0"></i></div>
+          <div class="sc">
+            <span>الميزانية المخصصة</span><b id="sAll"></b>
+            <span>الفارق</span><b id="sEc"></b>
+            <span>الفارق بالنسبة المئوية</span><b id="sEcP"></b>
+            <span>المعدل لكل عامل</span><b id="sMoy"></b>
+          </div>
+          <div id="sAlerts"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center"><span class="note">النقطة الآلية</span><span class="pill" id="sApp">—</span></div>
+          <div class="big" id="sScore">0 / 32</div>
+          <div class="sc" id="sDetail"></div>
+          <p class="note" style="margin:8px 0 0">يُنقّط المكوّن العرض الشفهي واحترام الوقت (8 نقاط).</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- فضاء المكوّن -->
+  <section id="vF" class="hide">
+    <div class="card">
+      <h2 style="font-size:20px">إعدادات الورشة</h2>
+      <div class="rf" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+        <div><label for="cEnt">المؤسسة</label><input id="cEnt"></div>
+        <div><label for="cEff">عدد العمال</label><input id="cEff" inputmode="numeric"></div>
+        <div><label for="cBud">الميزانية المخصصة (دج)</label><input id="cBud" inputmode="numeric"></div>
+        <div><label for="cNb">عدد الأفواج</label><input id="cNb" inputmode="numeric"></div>
+        <div><label for="cEnd">آخر أجل للتسليم</label><input id="cEnd" type="time"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="cSave">حفظ الإعدادات</button><span class="note" id="cSt"></span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="font-size:20px">استيراد النتائج المستلمة</h2>
+      <p class="note">الصقوا هنا الرسائل المستلمة من الأفواج (رسالة واحدة أو أكثر، كما هي). يتم التعرف على الرموز تلقائيًا، سواء كانت من الصفحة العربية أو الفرنسية.</p>
+      <textarea id="impTxt" style="min-height:90px"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="impBtn">استيراد</button><span class="note" id="impSt"></span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 style="font-size:20px">لوحة متابعة الأفواج</h2>
+        <span class="note" id="fUpd"></span>
+      </div>
+      <div class="scroll" style="margin-top:10px"><table id="fTab"><thead><tr><th>الترتيب</th><th>الفوج</th><th>المقرر</th><th>المجموع</th><th>الفارق</th><th>آلي /32</th><th>شفهي /4</th><th>الوقت /4</th><th>النقطة /40</th><th>التقدير</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card" style="margin-top:16px" id="fDet"><p class="note">اختاروا فوجًا من الجدول لعرض ميزانيته المفصلة.</p></div>
+  </section>
+
+</div></main>
+
+<dialog id="dlg"><p id="dlgTxt"></p><div class="row" style="justify-content:flex-end"><button class="btn sec" id="dlgNo">إلغاء</button><button class="btn" id="dlgYes">تأكيد</button></div></dialog>
+
+<script>
+{
+const DEF = { ent: 'المؤسسة (حالة تطبيقية)', eff: 381, bud: 6000000, nb: 6, end: '' };
+// البنود: [التسمية، المبلغ الفردي الأدنى، الأقصى، الفئة] — نفس ترتيب الصفحة الفرنسية
+const RUB = [
+ ['منحة التمدرس',3000,8000,'famille'],['عيد الأضحى',5000,10000,'fetes'],['الوفاة (العامل / أحد أفراد الأسرة)',30000,50000,'solidarite'],
+ ['الزواج',10000,30000,'famille'],['الازدياد',10000,30000,'famille'],['الختان',null,null,'famille'],
+ ['المرض الخطير',20000,40000,'sante'],['الإعاقة',null,null,'sante'],['التقاعد',null,null,'solidarite'],
+ ['المخيمات الصيفية',null,null,'loisirs'],['الرحلات العائلية',null,null,'loisirs'],['الأنشطة الرياضية',null,null,'loisirs'],
+ ['إعانة استثنائية',null,null,'solidarite'],['عيد الفطر',null,null,'fetes'],['الدخول الاجتماعي',null,null,'famille'],
+ ['هدايا نهاية السنة',null,null,'fetes'],['المرأة (8 مارس)',null,null,'fetes'],['النقل / التنقل',null,null,'autre'],['السكن (إعانة)',null,null,'solidarite']
+];
+// القيم الداخلية تبقى بالفرنسية حتى تبقى الرموز متوافقة بين اللغتين
+const DECS = [['Maintenir','الإبقاء'],['Augmenter','الزيادة'],['Réduire','التخفيض'],['Supprimer','الإلغاء']];
+const DECL = Object.fromEntries(DECS);
+const COLL = { 'Ajustement des montants': 'تعديل المبالغ', 'Réserve pour imprévus': 'احتياطي للطوارئ', 'Création d’action': 'إحداث نشاط', 'Autre': 'أخرى' };
+const FORBID = /salaire|rémunération du personnel|personnel de gestion|équipement|investissement|véhicule|mobilier|travaux|construction|أجور|رواتب|مستخدمي التسيير|تجهيز|معدات|استثمار|سيار|مركب|أثاث|أشغال|بناء/i;
+const FAIR = /enfant|ancienneté|revenu|salaire|situation|charge|famil|plafond|catégor|conjoint|handicap|scolar|bulletin|justificatif|unique|par an|une fois|طفل|أطفال|أبناء|ولد|أولاد|أقدمية|دخل|أجر|وضعي|حالة|تكفل|عائل|أسر|سقف|حد أقصى|فئة|صنف|زوج|إعاقة|تمدرس|مدرس|كشف|شهادة|وثيق|مبرر|مرة واحدة|في السنة|سنوي/i;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN = n => (Math.round(n || 0)).toLocaleString('fr-FR').replace(/\s/g, ' ');
+const fmt = n => fmtN(n) + ' دج';
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.,-]/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const hm = (t, s) => new Date(t).toLocaleTimeString('ar-DZ-u-nu-latn', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...(s ? { second: '2-digit' } : {}) });
+
+const b64e = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64d = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+async function encode(o) {
+  const raw = new TextEncoder().encode(JSON.stringify(o));
+  if ('CompressionStream' in window) { const st = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw')); return 'HRCC1.' + b64e(new Uint8Array(await new Response(st).arrayBuffer())); }
+  return 'HRCC0.' + b64e(raw);
+}
+async function decode(code) {
+  const [v, body] = code.split('.'); let u = b64d(body);
+  if (v === 'HRCC1') { const st = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); u = new Uint8Array(await new Response(st).arrayBuffer()); }
+  return JSON.parse(new TextDecoder().decode(u));
+}
+const P = 'hrcc-atelier-os-ar-';
+let imported = {};
+try { imported = JSON.parse(localStorage.getItem(P + 'imports') || '{}') || {}; } catch (e) {}
+const saveImp = () => { try { localStorage.setItem(P + 'imports', JSON.stringify(imported)); } catch (e) {} };
+const allGroups = () => { const g = { ...imported }; for (const [k, v] of Object.entries(groups)) if (!g[k] || (v.updatedAt || 0) >= (g[k].updatedAt || 0)) g[k] = v; return g; };
+let cfg = { ...DEF }, db = null, gid = '', state = blank(), groups = {}, saveTimer = null, saving = false, dirty = false, selF = '';
+
+function blank() { return { rap: '', lines: RUB.map(() => ({ d: '', b: '', u: '', c: '', j: '' })), inno: [0,1,2].map(() => ({ t: '', m: '', j: '' })), res: '', dec: '', decTxt: '', submitted: false, submittedAt: null, oral: null, tps: null }; }
+function lineTot(l) { return l.d === 'Supprimer' ? 0 : num(l.b) * num(l.u); }
+function totals(s) {
+  const lines = s.lines.reduce((a, l) => a + lineTot(l), 0), inno = s.inno.reduce((a, i) => a + num(i.m), 0), res = num(s.res);
+  return { lines, inno, res, all: lines + inno + res };
+}
+function scoreOf(s) {
+  const B = num(cfg.bud) || DEF.bud, t = totals(s), d = {};
+  const filled = s.lines.filter(l => l.d && (l.d === 'Supprimer' ? l.j.trim().length >= 10 : lineTot(l) > 0)).length;
+  d.c1 = filled >= 19 ? 4 : filled >= 17 ? 3 : filled >= 14 ? 2 : filled >= 10 ? 1 : 0;
+  const r = t.all / B;
+  d.c2 = r >= .9 && r <= 1 ? 4 : (r >= .85 && r < .9) ? 3 : ((r >= .8 && r < .85) || (r > 1 && r <= 1.03)) ? 2 : ((r >= .7 && r < .8) || (r > 1.03 && r <= 1.1)) ? 1 : 0;
+  const act = s.lines.filter(l => l.d && l.d !== 'Supprimer');
+  const sc = p => p >= .95 ? 4 : p >= .8 ? 3 : p >= .6 ? 2 : p >= .4 ? 1 : 0;
+  const N = RUB.length;
+  d.c3 = sc(s.lines.filter(l => (l.d && l.d !== 'Supprimer' && l.c.trim().length >= 15) || (l.d === 'Supprimer' && l.j.trim().length >= 10)).length / N);
+  d.c4 = sc(s.lines.filter(l => l.d && l.j.trim().length >= 20).length / N);
+  const ref = RUB.map((r, i) => [r, s.lines[i]]).filter(([r]) => r[1]);
+  d.c5 = sc(ref.filter(([r, l]) => l.d && l.d !== 'Supprimer' && num(l.u) >= r[1] * .8 && num(l.u) <= r[2] * 1.2).length / ref.length);
+  const fair = act.filter(l => FAIR.test(l.c)).length;
+  d.c6 = fair >= 10 ? 4 : fair >= 7 ? 3 : fair >= 4 ? 2 : fair >= 2 ? 1 : 0;
+  const inn = s.inno.filter(i => i.t.trim().length >= 8 && num(i.m) > 0 && i.j.trim().length >= 10 && !FORBID.test(i.t)).length;
+  d.c7 = inn >= 3 ? 4 : inn === 2 ? 3 : inn === 1 ? 2 : 0;
+  d.c8 = !s.dec ? 0 : t.all > B ? 1 : (s.decTxt.trim().length >= 20 ? 4 : 3);
+  const auto = d.c1 + d.c2 + d.c3 + d.c4 + d.c5 + d.c6 + d.c7 + d.c8;
+  return { d, auto, t };
+}
+const LBL = { c1: '1. الاكتمال', c2: '2. واقعية الميزانية', c3: '3. وضوح الشروط', c4: '4. التعليل', c5: '5. انسجام المبالغ', c6: '6. إنصاف المعايير', c7: '7. الابتكار', c8: '8. تسيير الفارق' };
+const appr = n => n >= 37 ? 'ممتاز' : n >= 29 ? 'جيد' : n >= 21 ? 'مقبول' : n >= 13 ? 'هش' : 'غير كافٍ';
+function timeScore(s) {
+  if (s.tps != null) return s.tps;
+  if (!cfg.end || !s.submittedAt) return null;
+  const [h, m] = cfg.end.split(':').map(Number), dl = new Date(s.submittedAt); dl.setHours(h, m, 0, 0);
+  const late = (s.submittedAt - dl.getTime()) / 60000;
+  return late <= 0 ? 4 : late <= 5 ? 3 : late <= 10 ? 2 : late <= 15 ? 1 : 0;
+}
+const pct = (a, B) => (B ? ((a - B) / B * 100).toFixed(1) : '0') + ' %';
+
+// ---------- عرض فضاء الفوج ----------
+function renderKpis() {
+  const B = num(cfg.bud), E = num(cfg.eff);
+  $('kpis').innerHTML = [[fmt(B), 'الميزانية المخصصة'], [fmtN(E) + ' عاملًا', 'عدد العمال'], [fmt(E ? B / E : 0), 'المعدل لكل عامل'], [cfg.end || '—', 'آخر أجل للتسليم']]
+    .map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  $('heroSub').textContent = `${cfg.ent} · لكل بند: قرار، ومبلغ، وشرط منح، وتعليل. تُراقَب الميزانية وتُنقَّط أثناء عملكم.`;
+}
+function buildForm() {
+  $('rubs').innerHTML = '<h2 style="font-size:20px;margin-bottom:4px">البنود التسعة عشر</h2><p class="note" style="margin:0 0 6px">المبلغ = عدد المستفيدين × المبلغ الفردي. بالنسبة لمبلغ إجمالي، ضعوا مستفيدًا واحدًا (1).</p>' +
+    RUB.map((r, i) => `<div class="rub" data-i="${i}"><h3><span>${i + 1}. ${esc(r[0])}</span><small>${r[1] ? 'مرجع: ' + fmtN(r[1]) + ' – ' + fmt(r[2]) + ' / للمستفيد' : ''}</small></h3>
+      <div class="rf"><div><label for="d${i}">القرار</label><select id="d${i}" data-f="d"><option value="">—</option>${DECS.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>
+      <div><label for="b${i}">المستفيدون</label><input id="b${i}" data-f="b" inputmode="numeric"></div>
+      <div><label for="u${i}">المبلغ الفردي</label><input id="u${i}" data-f="u" inputmode="numeric"></div>
+      <div class="tot" id="t${i}">0 دج</div></div>
+      <div class="rf2"><div><label for="c${i}">شروط المنح</label><textarea id="c${i}" data-f="c"></textarea></div>
+      <div><label for="j${i}">تعليل القرار</label><textarea id="j${i}" data-f="j"></textarea></div></div><div class="hint" id="h${i}"></div></div>`).join('');
+  $('inno').innerHTML = [0, 1, 2].map(k => `<div class="rub" data-k="${k}"><h3>${'أبج'[k]}. نشاط مبتكر</h3>
+    <div class="rf2"><div><label for="it${k}">العنوان</label><input id="it${k}" data-g="t"></div><div><label for="im${k}">المبلغ الإجمالي (دج)</label><input id="im${k}" data-g="m" inputmode="numeric"></div></div>
+    <div style="margin-top:8px"><label for="ij${k}">التعليل</label><textarea id="ij${k}" data-g="j"></textarea></div><div class="hint" id="ih${k}"></div></div>`).join('');
+}
+function fillForm() {
+  $('gRap').value = state.rap || '';
+  state.lines.forEach((l, i) => ['d', 'b', 'u', 'c', 'j'].forEach(f => { const el = $(f + i); if (el && document.activeElement !== el) el.value = l[f] || ''; }));
+  state.inno.forEach((x, k) => ['t', 'm', 'j'].forEach(f => { const el = $('i' + f + k); if (el && document.activeElement !== el) el.value = x[f] || ''; }));
+  ['res', 'dec', 'decTxt'].forEach(f => { if (document.activeElement !== $(f)) $(f).value = state[f] || ''; });
+  lock();
+}
+function lock() {
+  const off = state.submitted || !gid;
+  document.querySelectorAll('#vG input,#vG select,#vG textarea').forEach(el => { if (el.id !== 'gSel') el.disabled = off; });
+  $('submit').disabled = off;
+  showSend();
+  $('subSt').textContent = state.submitted ? 'سُلّمت الميزانية على الساعة ' + hm(state.submittedAt) + '. لم يعد بالإمكان تعديلها.' : (!gid ? 'اختاروا فوجكم أولًا.' : '');
+}
+function refresh() {
+  const B = num(cfg.bud), E = num(cfg.eff), { d, auto, t } = scoreOf(state);
+  state.lines.forEach((l, i) => {
+    $('t' + i).textContent = fmt(lineTot(l));
+    const r = RUB[i], h = $('h' + i), u = num(l.u); let msg = '', cl = '';
+    if (l.d && l.d !== 'Supprimer' && !l.c.trim()) { msg = 'يجب تحديد شرط المنح.'; cl = 'warn'; }
+    if (l.d === 'Supprimer' && l.j.trim().length < 10) { msg = 'يجب تعليل الإلغاء.'; cl = 'warn'; }
+    if (r[1] && u > 0 && l.d !== 'Supprimer' && (u < r[1] * .8 || u > r[2] * 1.2)) { msg = `المبلغ الفردي خارج المرجع (${fmt(r[1])} – ${fmt(r[2])}).`; cl = 'bad'; }
+    h.textContent = msg; h.className = 'hint ' + cl;
+  });
+  state.inno.forEach((x, k) => { const h = $('ih' + k); const bad = FORBID.test(x.t + ' ' + x.j); h.textContent = bad ? 'نفقة على عاتق المستخدم: لا يموّل صندوق الخدمات الاجتماعية أجور المستخدمين ولا التجهيزات ولا الاستثمارات.' : ''; h.className = 'hint bad'; });
+  const ec = B - t.all, p = B ? t.all / B : 0;
+  $('sTot').textContent = fmt(t.all); $('sAll').textContent = fmt(B);
+  $('sEc').textContent = (ec >= 0 ? '+' : '−') + fmt(Math.abs(ec)); $('sEcP').textContent = pct(t.all, B);
+  $('sMoy').textContent = fmt(E ? t.all / E : 0);
+  const g = $('sGauge'); g.style.width = Math.min(100, p * 100) + '%'; g.style.background = p > 1 ? 'var(--bad)' : p >= .9 ? 'var(--ok)' : 'var(--warn)';
+  const al = [];
+  if (p > 1) al.push('تتجاوز الميزانية الغلاف المالي بـ ' + fmt(t.all - B) + '.');
+  if (p > 0 && p < .9) al.push('المستعمل أقل من 90 % من الغلاف المالي.');
+  if (state.inno.some(x => FORBID.test(x.t + ' ' + x.j))) al.push('أحد الأنشطة المبتكرة يدخل ضمن أعباء المستخدم.');
+  if (p >= .9 && p <= 1 && !state.dec) al.push('حددوا قراركم الجماعي بشأن الفارق.');
+  $('sAlerts').innerHTML = al.map(a => `<div class="alert">${esc(a)}</div>`).join('');
+  $('sScore').textContent = auto + ' / 32';
+  $('sApp').textContent = 'تقدير متوقع: ' + appr(Math.round(auto * 40 / 32));
+  $('sDetail').innerHTML = Object.keys(LBL).map(k => `<span>${LBL[k]}</span><b>${d[k]} / 4</b>`).join('');
+}
+
+async function showSend() {
+  const box = $('sendBox'); if (!state.submitted || !gid) { box.classList.add('hide'); return; }
+  const { auto, t } = scoreOf(state);
+  const code = await encode({ gid, l: 'ar', ...state, updatedAt: state.submittedAt || Date.now() });
+  const msg = `ورشة الخدمات الاجتماعية – ${gName(gid)}${state.rap ? ' (المقرر: ' + state.rap + ')' : ''}\nالمجموع: ${fmt(t.all)}\nالنقطة الآلية: ${auto} / 32\n\nالرمز الذي يُلصق في فضاء المكوّن:\n${code}`;
+  $('codeTxt').value = msg;
+  $('waBtn').href = 'https://wa.me/213661377827?text=' + encodeURIComponent(msg);
+  $('mlBtn').href = 'mailto:?subject=' + encodeURIComponent('ورشة الخدمات الاجتماعية – ' + gName(gid)) + '&body=' + encodeURIComponent(msg);
+  box.classList.remove('hide');
+}
+$('cpBtn').addEventListener('click', async () => {
+  const ta = $('codeTxt'); let done = false;
+  try { await navigator.clipboard.writeText(ta.value); done = true; } catch (e) { ta.select(); try { done = document.execCommand('copy'); } catch (er) {} }
+  $('cpBtn').textContent = done ? 'تم نسخ الرسالة' : 'حدّدوا النص وانسخوه';
+});
+
+// ---------- الحفظ ----------
+function lsKey() { return P + gid; }
+function queueSave() {
+  dirty = true; $('saveSt').textContent = 'تعديلات جارية…';
+  try { localStorage.setItem(lsKey(), JSON.stringify(state)); } catch (e) {}
+  clearTimeout(saveTimer); saveTimer = setTimeout(save, 1200);
+}
+async function save() {
+  if (!db || !gid || saving || !dirty) { if (!db) $('saveSt').textContent = 'محفوظ على هذا الجهاز'; return; }
+  saving = true; dirty = false;
+  try {
+    const { auto, t } = scoreOf(state);
+    await db.doc('groups/' + gid).set({ ...state, auto, total: t.all, updatedAt: Date.now() });
+    $('saveSt').textContent = 'تم الحفظ · ' + hm(Date.now());
+  } catch (e) { dirty = true; $('saveSt').textContent = 'فشل الحفظ، محاولة جديدة…'; setTimeout(save, 4000); }
+  saving = false; if (dirty) queueSave();
+}
+
+// ---------- فضاء المكوّن ----------
+function renderF() {
+  const B = num(cfg.bud);
+  const rows = Object.entries(allGroups()).map(([id, s]) => {
+    const sc = scoreOf(s), tps = timeScore(s), oral = s.oral ?? null;
+    const tot = sc.auto + (oral ?? 0) + (tps ?? 0);
+    return { id, s, sc, tps, oral, tot };
+  }).sort((a, b) => b.tot - a.tot);
+  $('fTab').tBodies[0].innerHTML = rows.length ? rows.map((r, i) => `<tr class="${i === 0 && r.tot > 0 ? 'rank1' : ''}">
+    <td class="n">${i + 1}</td><td>${esc(gName(r.id))}${r.s.submitted ? ' <span class="pill">سُلّمت</span>' : ''}${r.s.l === 'ar' ? '' : ' <span class="note">(FR)</span>'}</td><td>${esc(r.s.rap || '—')}</td>
+    <td class="n">${esc(fmt(r.sc.t.all))}</td><td class="n ltr">${esc(pct(r.sc.t.all, B))}</td><td class="n">${r.sc.auto}</td>
+    <td><select data-oral="${esc(r.id)}" aria-label="النقطة الشفهية">${['', 0, 1, 2, 3, 4].map(v => `<option value="${v}" ${String(r.oral ?? '') === String(v) ? 'selected' : ''}>${v === '' ? '—' : v}</option>`).join('')}</select></td>
+    <td class="n">${r.tps ?? '—'}</td><td class="n"><b>${r.tot}</b></td><td>${esc(appr(r.tot))}</td>
+    <td><button class="btn sec" data-see="${esc(r.id)}">عرض</button></td></tr>`).join('') : '<tr><td colspan="11" class="note">لم يبدأ أي فوج بعد.</td></tr>';
+  $('fUpd').textContent = 'آخر تحديث على الساعة ' + hm(Date.now(), true);
+  if (selF) showDet(selF);
+}
+function gName(id) { return 'الفوج ' + id.replace('g', ''); }
+function showDet(id) {
+  selF = id; const s = allGroups()[id]; if (!s) return; const loc = !groups[id];
+  const sc = scoreOf(s);
+  $('fDet').innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:20px">${esc(gName(id))} · ${esc(s.rap || 'لم يُذكر المقرر')}</h2>
+    <div class="row">${loc ? '' : `<button class="btn sec" id="reopen">${s.submitted ? 'إعادة فتح الإدخال' : 'الإدخال مفتوح'}</button>`}<button class="btn sec" id="wipe">حذف هذا الفوج</button></div></div>
+    <div class="sc" style="margin:10px 0;max-width:420px">${Object.keys(LBL).map(k => `<span>${LBL[k]}</span><b>${sc.d[k]} / 4</b>`).join('')}</div>
+    <div class="scroll"><table><thead><tr><th>البند</th><th>القرار</th><th>المبلغ</th><th>الشروط</th><th>التعليل</th></tr></thead><tbody>
+    ${RUB.map((r, i) => { const l = s.lines[i] || {}; return `<tr><td>${esc(r[0])}</td><td>${esc(DECL[l.d] || l.d || '—')}</td><td class="n">${esc(fmt(lineTot(l)))}<br><span class="note">${esc(l.b || 0)} × ${esc(fmt(num(l.u)))}</span></td><td>${esc(l.c || '')}</td><td>${esc(l.j || '')}</td></tr>`; }).join('')}
+    ${s.inno.map((x, k) => x.t ? `<tr><td>نشاط مبتكر ${'أبج'[k]}</td><td>إحداث</td><td class="n">${esc(fmt(num(x.m)))}</td><td>${esc(x.t)}</td><td>${esc(x.j)}</td></tr>` : '').join('')}
+    <tr><td>الاحتياطي</td><td>—</td><td class="n">${esc(fmt(num(s.res)))}</td><td colspan="2">${esc(COLL[s.dec] || s.dec || '')} ${esc(s.decTxt || '')}</td></tr>
+    </tbody></table></div>`;
+  if (!loc) $('reopen').onclick = () => s.submitted && ask('إعادة فتح الإدخال لهذا الفوج؟ سيتمكن من تعديل ميزانيته من جديد.', () => db.doc('groups/' + id).update({ submitted: false }));
+  $('wipe').onclick = () => ask('حذف جميع إجابات هذا الفوج؟ هذا الإجراء نهائي.', () => { if (groups[id] && db) db.doc('groups/' + id).delete(); delete imported[id]; saveImp(); selF = ''; renderF(); $('fDet').innerHTML = '<p class="note">تم حذف الفوج.</p>'; });
+}
+function ask(txt, yes) { $('dlgTxt').textContent = txt; const d = $('dlg'); d.showModal(); $('dlgYes').onclick = () => { d.close(); yes(); }; $('dlgNo').onclick = () => d.close(); }
+
+// ---------- العروض ----------
+function route() {
+  const f = location.hash === '#formateur';
+  $('vG').classList.toggle('hide', f); $('vF').classList.toggle('hide', !f);
+  if (f) { $('navF').setAttribute('aria-current', 'page'); $('navG').removeAttribute('aria-current'); } else { $('navG').setAttribute('aria-current', 'page'); $('navF').removeAttribute('aria-current'); }
+  $('heroTitle').textContent = f ? 'تابعوا الأفواج مباشرة' : 'أعدّوا ميزانية الخدمات الاجتماعية';
+}
+function fillGroups() {
+  const n = Math.max(1, Math.min(20, num(cfg.nb) || 6));
+  $('gSel').innerHTML = '<option value="">— اختاروا —</option>' + Array.from({ length: n }, (_, i) => `<option value="g${i + 1}">الفوج ${i + 1}</option>`).join('');
+  $('gSel').value = gid;
+  ['cEnt', 'cEff', 'cBud', 'cNb', 'cEnd'].forEach((id, i) => { const k = ['ent', 'eff', 'bud', 'nb', 'end'][i]; if (document.activeElement !== $(id)) $(id).value = cfg[k] ?? ''; });
+}
+
+// ---------- الأحداث ----------
+buildForm(); renderKpis(); fillGroups(); route(); refresh(); lock(); renderF();
+window.addEventListener('hashchange', route);
+$('gSel').addEventListener('change', e => {
+  gid = e.target.value; state = blank();
+  if (gid && groups[gid]) state = { ...blank(), ...structuredClone(groups[gid]) };
+  else if (gid) { try { const ls = JSON.parse(localStorage.getItem(lsKey()) || 'null'); if (ls) state = { ...blank(), ...ls }; } catch (er) {} }
+  try { localStorage.setItem(P + 'gid', gid); } catch (er) {}
+  fillForm(); refresh();
+});
+$('vG').addEventListener('input', e => {
+  const el = e.target, rub = el.closest('.rub');
+  if (el.id === 'gRap') state.rap = el.value;
+  else if (el.dataset.f && rub) state.lines[+rub.dataset.i][el.dataset.f] = el.value;
+  else if (el.dataset.g && rub) state.inno[+rub.dataset.k][el.dataset.g] = el.value;
+  else if (['res', 'dec', 'decTxt'].includes(el.id)) state[el.id] = el.value;
+  else return;
+  refresh(); queueSave();
+});
+$('submit').addEventListener('click', () => ask('تسليم ميزانيتكم الآن؟ لن يمكنكم تعديلها بعد ذلك.', () => {
+  state.submitted = true; state.submittedAt = Date.now(); try { localStorage.setItem(lsKey(), JSON.stringify(state)); } catch (e) {} lock(); dirty = true; save();
+}));
+$('cSave').addEventListener('click', async () => {
+  cfg = { ent: $('cEnt').value.trim() || DEF.ent, eff: num($('cEff').value) || DEF.eff, bud: num($('cBud').value) || DEF.bud, nb: num($('cNb').value) || DEF.nb, end: $('cEnd').value };
+  renderKpis(); fillGroups(); refresh();
+  if (!db) { $('cSt').textContent = 'طُبّقت الإعدادات على هذا الجهاز فقط.'; return; }
+  try { await db.doc('config/main').set(cfg); $('cSt').textContent = 'حُفظت الإعدادات لجميع الأفواج.'; }
+  catch (e) { $('cSt').textContent = 'وحده مالك الصفحة يمكنه حفظ الإعدادات.'; }
+});
+$('fTab').addEventListener('change', e => { const id = e.target.dataset.oral; if (!id) return; const v = e.target.value === '' ? null : +e.target.value;
+  if (groups[id] && db) db.doc('groups/' + id).update({ oral: v }).catch(() => {}); else if (imported[id]) { imported[id].oral = v; saveImp(); renderF(); } });
+$('impBtn').addEventListener('click', async () => {
+  const codes = $('impTxt').value.match(/HRCC[01]\.[A-Za-z0-9_-]+/g) || []; let ok = 0, ko = 0;
+  for (const c of codes) { try { const o = await decode(c); if (!o.gid || !Array.isArray(o.lines)) throw 0; const id = o.gid; const prev = imported[id]; imported[id] = { ...blank(), ...o, oral: prev?.oral ?? null }; delete imported[id].gid; ok++; } catch (e) { ko++; } }
+  saveImp(); renderF();
+  $('impSt').textContent = codes.length ? `تم استيراد ${ok} نتيجة${ko ? `، و${ko} رمز غير مقروء` : ''}.` : 'لم يُتعرّف على أي رمز في النص الملصق.';
+  if (ok) $('impTxt').value = '';
+});
+$('fTab').addEventListener('click', e => { const id = e.target.dataset.see; if (id) showDet(id); });
+
+// ---------- الاتصال بالقاعدة المشتركة ----------
+const OFF = 'وضع دون حساب: تبقى إجاباتكم على هذا الجهاز. بعد تسليم الميزانية، أرسلوا رمزكم إلى المكوّن.';
+try { gid = localStorage.getItem(P + 'gid') || ''; } catch (e) {}
+if (gid) { $('gSel').value = gid; try { const ls = JSON.parse(localStorage.getItem(lsKey()) || 'null'); if (ls) { state = { ...blank(), ...ls }; fillForm(); refresh(); } } catch (e) {} }
+const to = setTimeout(() => { if (!db) $('status').textContent = OFF; }, 10000);
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  clearTimeout(to);
+  if (!db) { $('status').textContent = OFF; return; }
+  $('status').textContent = 'متصل بالفضاء المشترك للورشة.';
+  db.doc('config/main').onSnapshot(snap => { if (snap.exists) { cfg = { ...DEF, ...snap.data() }; renderKpis(); fillGroups(); refresh(); renderF(); } });
+  db.collection('groups').onSnapshot(qs => {
+    const g = {}; qs.docs.forEach(d => { g[d.id] = d.data(); }); groups = g;
+    if (gid && groups[gid] && !dirty && !saving) { const rem = groups[gid]; state = { ...blank(), ...structuredClone(rem) }; fillForm(); refresh(); }
+    renderF();
+  });
+})();
+}
+</script>
+</body>
+</html>
