@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace admin – HRCC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#24324A;--or:#F08A24;--ink:#1d2633;--mut:#5b6576;--line:#d9dee6;--panel:#f3f5f8;--ok:#1f8a4c;--bad:#c63b3b;--warn:#b8660f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;font-size:15px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:14px}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:22px}.bars i{width:5px;border-radius:3px;display:block}
+.tag{background:var(--or);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;letter-spacing:.5px}
+header .sp{margin-left:auto;display:flex;gap:8px}
+main{padding:22px 0 60px}
+.card{background:var(--panel);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 10px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:100px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--or);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.dark{background:var(--navy)}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
+.btn.danger{color:var(--bad)}
+header .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.note{font-size:13px;color:var(--mut)}
+.msg{font-size:14px;margin-top:8px;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:#fff;border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;background:#fff}
+td.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--line)}
+.pill.up{background:#dff3e7;color:var(--ok)}.pill.down{background:#fbe3e3;color:var(--bad)}
+.ar{font-family:Cairo,Tahoma,sans-serif}
+.lock{max-width:440px;margin:60px auto}
+.ans{font-size:13px}.ans .y{color:var(--ok);font-weight:600}.ans .x{color:var(--bad);font-weight:600}
+.hide{display:none!important}
+
+/* rapport imprimable */
+#print{display:none}
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;font-size:10.5pt}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pg{break-after:page}.pg:last-child{break-after:auto}
+  .ph{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--or);padding-bottom:6px;margin-bottom:10px}
+  .ph b{font-size:13pt;color:var(--navy)}.ph span{margin-left:auto;color:var(--mut);font-size:9pt}
+  #print h1{font-size:18pt;color:var(--navy);margin:0 0 4px}
+  #print h3{font-size:12pt;color:var(--navy);margin:12px 0 6px}
+  #print table{font-size:9pt;page-break-inside:auto}
+  #print tr{break-inside:avoid}
+  #print th{padding:5px 6px}#print td{padding:4px 6px}
+  .kp{display:flex;gap:8px;margin:8px 0}.kp div{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px}.kp b{display:block;font-size:14pt}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="bars"><i style="height:10px;background:#7aa8d8"></i><i style="height:16px;background:#5bb6a5"></i><i style="height:22px;background:#f6b45a"></i><i style="height:13px;background:#e0464f"></i></span>HRCC · Comité de participation <span class="tag">ADMIN</span></div>
+  <div class="sp hide" id="hdrBtns"><button class="btn sec sm" id="lockBtn">Verrouiller</button></div>
+</div></header>
+
+<main><div class="wrap">
+
+<!-- Verrouillage -->
+<section id="vLock" class="lock card">
+  <h2 id="lkTitle">Espace admin</h2>
+  <p class="note" id="lkTxt"></p>
+  <div id="lkNew" class="hide">
+    <label for="pw1">Choisissez un mot de passe (8 caractères minimum)</label><input id="pw1" type="password" autocomplete="new-password">
+    <label for="pw2" style="margin-top:10px">Retapez-le</label><input id="pw2" type="password" autocomplete="new-password">
+    <div class="row" style="margin-top:12px"><button class="btn" id="createBtn">Créer l’espace admin</button></div>
+  </div>
+  <div id="lkOpen" class="hide">
+    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:12px"><button class="btn" id="openBtn">Ouvrir</button><button class="btn sec sm danger" id="resetBtn">Mot de passe oublié</button></div>
+  </div>
+  <div class="msg" id="lkMsg" role="status"></div>
+</section>
+
+<!-- Espace admin -->
+<section id="vAdm" class="hide">
+  <div class="card">
+    <h2>Ajouter des résultats</h2>
+    <p class="note" style="margin:0 0 8px">Collez les messages WhatsApp reçus, un ou plusieurs à la fois : test de positionnement et quiz de fin, en français ou en arabe. Les deux résultats d’une même personne sont regroupés automatiquement (même nom et même entreprise).</p>
+    <textarea id="imp"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="impBtn">Ajouter</button><span class="msg" id="impMsg" role="status" style="margin:0"></span></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Vue d’ensemble</h2>
+      <button class="btn dark" id="pdfAll">Télécharger le rapport complet (PDF)</button></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Tous les participants</h2>
+      <div style="flex:0 1 280px"><input id="q" type="search" placeholder="Rechercher un nom, une entreprise…" aria-label="Rechercher"></div></div>
+    <div class="scroll"><table id="tab"><thead><tr><th>Nom</th><th>Entreprise</th><th>Fonction</th><th>Langue</th><th>Test /10</th><th>Quiz /10</th><th>Progression</th><th>Niveau final</th><th>Satisfaction</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card hide" id="det"></div>
+
+  <div class="card">
+    <h2>Sauvegarde et partage entre associés</h2>
+    <p class="note" style="margin:0 0 10px">Les résultats sont enregistrés <b>chiffrés</b> sur cet appareil uniquement. Pour les retrouver sur un autre ordinateur, ou les donner à un autre associé, téléchargez une sauvegarde : elle reste chiffrée et ne s’ouvre qu’avec le même mot de passe.</p>
+    <div class="row"><button class="btn sec" id="bkOut">Télécharger une sauvegarde</button>
+      <label class="btn sec" style="margin:0;color:var(--ink);font-size:15px">Importer une sauvegarde<input type="file" id="bkIn" accept=".hrcc,.json" class="hide"></label>
+      <button class="btn sec danger" id="wipeAll">Tout effacer</button></div>
+    <div class="msg" id="bkMsg" role="status"></div>
+  </div>
+</section>
+</div></main>
+
+<div id="print"></div>
+
+<script>
+{
+// ---------- données des questionnaires ----------
+const TH = ['Cadre légal', 'Attributions', 'Fonctionnement', 'Œuvres sociales'];
+const POS = [
+ [0, 'À partir de quel effectif un comité de participation est-il institué dans un lieu de travail distinct ?', ['10 travailleurs', '20 travailleurs', '50 travailleurs', '150 travailleurs'], 1],
+ [0, 'Par qui les délégués du personnel sont-ils élus ?', ['Par le syndicat le plus représentatif', 'Par la direction, sur proposition des chefs de service', 'Par les travailleurs concernés, au suffrage libre, secret et direct', 'Par l’inspection du travail'], 2],
+ [0, 'Quelle est la durée du mandat des délégués du personnel ?', ['1 an', '2 ans', '3 ans', '5 ans'], 2],
+ [0, 'Qui prend l’initiative d’organiser les élections des délégués du personnel ?', ['L’employeur', 'Le syndicat', 'Les travailleurs eux-mêmes', 'L’inspecteur du travail'], 0],
+ [1, 'Sur l’évolution de l’emploi, l’activité et la production, le comité doit recevoir des informations de l’employeur :', ['Une fois par an, avec le bilan', 'Au moins tous les trimestres', 'Uniquement sur demande écrite du comité', 'Seulement en cas de licenciement'], 1],
+ [1, 'Quand l’employeur consulte le comité sur un projet, le comité dispose pour donner son avis de :', ['48 heures', '8 jours', '15 jours', '30 jours'], 2],
+ [2, 'Combien de réunions le comité tient-il au minimum chaque année avec l’employeur ?', ['Une', 'Deux', 'Quatre', 'Douze'], 2],
+ [2, 'Quel crédit d’heures mensuel la loi accorde-t-elle à chaque délégué ?', ['5 heures', '10 heures', '15 heures', '20 heures'], 1],
+ [3, 'Quelle est la contribution de l’employeur au financement des œuvres sociales ?', ['1 % de la masse salariale de l’année en cours', '2 % du chiffre d’affaires', '3 % de la masse salariale de l’année précédente, dont 2 % versés au compte des œuvres sociales', 'Un montant librement fixé par l’employeur'], 2],
+ [3, 'En principe, qui gère les œuvres sociales de l’entreprise ?', ['L’employeur seul', 'Le comité de participation', 'Le syndicat', 'Une commission désignée par la direction'], 1]
+];
+const FIN = [
+ [0, 'Une entreprise compte 300 travailleurs sur un seul lieu de travail. Combien de délégués du personnel doit-elle avoir ?', ['1', '2', '4', '6'], 2],
+ [0, 'Pour être éligible comme délégué du personnel, un travailleur doit notamment :', ['Avoir au moins 18 ans et 6 mois d’ancienneté', 'Avoir au moins 21 ans révolus et un an d’ancienneté dans l’organisme', 'Être adhérent au syndicat de l’entreprise', 'Être titulaire d’un poste d’encadrement'], 1],
+ [0, 'Une entreprise a plusieurs lieux de travail distincts, chacun avec son comité. Que prévoit la loi en plus ?', ['Rien : chaque comité reste indépendant', 'Un comité de participation au siège de l’organisme employeur', 'La fusion obligatoire de tous les comités', 'Une commission nommée par la direction générale'], 1],
+ [0, 'Un délégué commet une faute professionnelle sans lien avec son mandat. Que dit le principe de protection ?', ['Il ne peut jamais être sanctionné pendant son mandat', 'Il ne peut être sanctionné que par l’inspecteur du travail', 'Protégé pour ses activités de représentation ; une faute sans lien reste sanctionnable, dans le respect des procédures', 'Il perd automatiquement son mandat'], 2],
+ [1, 'Lequel de ces sujets doit être soumis à l’avis préalable du comité ?', ['Le recrutement d’un salarié à un poste vacant', 'Le plan de formation professionnelle de l’entreprise', 'Le prix de vente des produits', 'La nomination d’un directeur'], 1],
+ [1, 'Le comité constate des manquements aux règles d’hygiène et de sécurité. Que lui permet la loi ?', ['Arrêter lui-même l’activité de l’atelier', 'Sanctionner le responsable de l’atelier', 'Engager toute action appropriée auprès de l’employeur pour faire respecter les règles', 'Rien : ce sujet relève uniquement de la direction'], 2],
+ [2, 'Les heures de délégation utilisées par un délégué pour son mandat sont :', ['Déduites de son salaire', 'Récupérées en fin de mois', 'Rémunérées comme du temps de travail effectif', 'Payées par le syndicat'], 2],
+ [2, 'Le directeur présente au comité des informations confidentielles. Les délégués :', ['Peuvent les communiquer librement aux travailleurs', 'Sont tenus au secret professionnel sur ces informations', 'Doivent les transmettre à l’inspection du travail', 'Peuvent les publier s’ils citent la source'], 1],
+ [3, 'Le fonds des œuvres sociales peut-il servir à verser une prime de rendement ?', ['Oui, si le comité le décide', 'Oui, si l’employeur est d’accord', 'Non : il finance des prestations sociales, pas des éléments de rémunération', 'Oui, à condition de ne pas dépasser 2 %'], 2],
+ [3, 'Un travailleur perd un proche et demande une aide exceptionnelle. De quoi relève-t-elle ?', ['Du salaire', 'Des œuvres sociales', 'De l’indemnité de licenciement', 'De l’assurance chômage'], 1]
+];
+
+// ---------- outils ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isAr = s => /[\u0600-\u06FF]/.test(s || '');
+const txt = s => isAr(s) ? `<span class="ar" dir="rtl">${esc(s)}</span>` : esc(s);
+const lvl = n => n == null ? '—' : n >= 9 ? 'Expert' : n >= 7 ? 'Confirmé' : n >= 4 ? 'Intermédiaire' : 'Débutant';
+const score = (r, Q) => Array.isArray(r) ? Q.reduce((a, q, i) => a + (r[i] === q[3] ? 1 : 0), 0) : null;
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const keyOf = o => norm(o.n) + '|' + norm(o.e);
+const fdate = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
+const b64e = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+const b64d = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+const decode = c => JSON.parse(new TextDecoder().decode(b64d(c.split('.')[1])));
+
+// ---------- coffre chiffré (AES-GCM, clé dérivée du mot de passe) ----------
+const VKEY = 'hrcc-admin-vault';
+let KEY = null, SALT = null, DB = { people: {} }, timer = null;
+async function derive(pw, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(obj, key, salt) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj))));
+  return { v: 1, app: 'hrcc-admin', salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) };
+}
+async function open(box, key) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(box.iv) }, key, b64d(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function save() { localStorage.setItem(VKEY, JSON.stringify(await seal(DB, KEY, SALT))); }
+const stored = () => { try { return JSON.parse(localStorage.getItem(VKEY) || 'null'); } catch (e) { return null; } };
+
+function showLock(m = '', cls = '') {
+  KEY = null; DB = { people: {} };
+  $('vAdm').classList.add('hide'); $('hdrBtns').classList.add('hide'); $('vLock').classList.remove('hide');
+  $('print').innerHTML = ''; $('det').classList.add('hide');
+  const has = !!stored();
+  $('lkNew').classList.toggle('hide', has); $('lkOpen').classList.toggle('hide', !has);
+  $('lkTitle').textContent = has ? 'Espace admin verrouillé' : 'Créer l’espace admin';
+  $('lkTxt').textContent = has ? 'Entrez le mot de passe des associés pour voir les résultats.' : 'Première ouverture sur cet appareil. Choisissez le mot de passe des associés : il chiffre les résultats enregistrés ici. Il ne peut pas être récupéré s’il est perdu.';
+  $('lkMsg').textContent = m; $('lkMsg').className = 'msg ' + cls;
+  ['pw', 'pw1', 'pw2'].forEach(id => $(id).value = '');
+  setTimeout(() => (has ? $('pw') : $('pw1')).focus(), 50);
+}
+function showAdm() {
+  $('vLock').classList.add('hide'); $('vAdm').classList.remove('hide'); $('hdrBtns').classList.remove('hide');
+  render(); poke();
+}
+function poke() { clearTimeout(timer); timer = setTimeout(() => showLock('Verrouillé automatiquement après 20 minutes sans activité.'), 20 * 60 * 1000); }
+['click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (KEY) poke(); }));
+
+$('createBtn').onclick = async () => {
+  const a = $('pw1').value, b = $('pw2').value;
+  if (a.length < 8) return showMsg('lkMsg', 'Le mot de passe doit faire au moins 8 caractères.', 'bad');
+  if (a !== b) return showMsg('lkMsg', 'Les deux mots de passe ne sont pas identiques.', 'bad');
+  SALT = crypto.getRandomValues(new Uint8Array(16)); KEY = await derive(a, SALT); DB = { people: {} };
+  await save(); showAdm();
+};
+$('openBtn').onclick = async () => {
+  const box = stored(); if (!box) return showLock();
+  showMsg('lkMsg', 'Ouverture…');
+  try { SALT = b64d(box.salt); const k = await derive($('pw').value, SALT); DB = await open(box, k); KEY = k; DB.people = DB.people || {}; showAdm(); }
+  catch (e) { showMsg('lkMsg', 'Mot de passe incorrect.', 'bad'); $('pw').select(); }
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('openBtn').click(); });
+$('pw2').addEventListener('keydown', e => { if (e.key === 'Enter') $('createBtn').click(); });
+$('resetBtn').onclick = () => {
+  if (!confirm('Sans le mot de passe, les résultats enregistrés sur cet appareil ne peuvent pas être lus. Les effacer et recréer un espace admin vide ?\n\n(Une sauvegarde téléchargée auparavant pourra être réimportée avec l’ancien mot de passe.)')) return;
+  localStorage.removeItem(VKEY); showLock('Espace effacé. Choisissez un nouveau mot de passe.');
+};
+$('lockBtn').onclick = () => showLock('Espace verrouillé.');
+function showMsg(id, m, cls = '') { $(id).textContent = m; $(id).className = 'msg ' + cls; }
+
+// ---------- import des codes ----------
+$('impBtn').onclick = async () => {
+  const codes = $('imp').value.match(/(POSCP1|FINCP1)\.[A-Za-z0-9_-]+/g) || []; let a = 0, b = 0, ko = 0;
+  for (const c of codes) {
+    try {
+      const o = decode(c); if (!o.n || !Array.isArray(o.r) || o.r.length !== 10) throw 0;
+      const k = keyOf(o), p = DB.people[k] || (DB.people[k] = { n: o.n.trim().replace(/\s+/g, ' '), e: (o.e || '').trim() });
+      if (o.f) p.f = o.f; if (o.x) p.x = o.x; if (o.l === 'ar') p.l = 'ar'; else if (!p.l) p.l = 'fr';
+      if (c.startsWith('POSCP1')) { p.pos = { r: o.r, t: o.t }; a++; } else { p.fin = { r: o.r, s: o.s, u: o.u || '', t: o.t }; b++; }
+    } catch (e) { ko++; }
+  }
+  await save(); render();
+  showMsg('impMsg', codes.length ? `${a} test(s) et ${b} quiz ajouté(s)${ko ? `, ${ko} code(s) illisible(s)` : ''}.` : 'Aucun code reconnu dans le texte collé.', codes.length && !ko ? 'ok' : (codes.length ? '' : 'bad'));
+  if (a + b) $('imp').value = '';
+};
+
+// ---------- affichage ----------
+function rows() {
+  return Object.entries(DB.people).map(([k, p]) => {
+    const ps = score(p.pos?.r, POS), fs = score(p.fin?.r, FIN);
+    return { k, p, ps, fs, d: ps != null && fs != null ? fs - ps : null };
+  }).sort((x, y) => (y.fs ?? -1) - (x.fs ?? -1) || x.p.n.localeCompare(y.p.n, 'fr'));
+}
+function stats(R) {
+  const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  const P = R.filter(r => r.ps != null), F = R.filter(r => r.fs != null), B = R.filter(r => r.d != null), S = R.filter(r => r.p.fin?.s);
+  return { n: R.length, np: P.length, nf: F.length, ap: avg(P.map(r => r.ps)), af: avg(F.map(r => r.fs)), ad: avg(B.map(r => r.d)), as: avg(S.map(r => r.p.fin.s)) };
+}
+const f1 = v => v == null ? '—' : v.toFixed(1).replace('.', ',');
+const prog = d => d == null ? '—' : `<span class="pill ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${d}</span>`;
+function render() {
+  const R = rows(), s = stats(R), q = norm($('q').value);
+  $('kpis').innerHTML = [[s.n, 'participants'], [s.np, 'tests de positionnement'], [s.nf, 'quiz de fin'], [f1(s.ap) + (s.ap != null ? ' / 10' : ''), 'moyenne avant'], [f1(s.af) + (s.af != null ? ' / 10' : ''), 'moyenne après'], [(s.ad > 0 ? '+' : '') + f1(s.ad), 'progression moyenne'], [f1(s.as) + (s.as != null ? ' / 5' : ''), 'satisfaction moyenne']]
+    .map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  const V = R.filter(r => !q || norm(r.p.n + ' ' + r.p.e + ' ' + (r.p.f || '')).includes(q));
+  $('tab').tBodies[0].innerHTML = V.length ? V.map(r => `<tr>
+    <td><b>${txt(r.p.n)}</b></td><td>${txt(r.p.e)}</td><td>${txt(r.p.f || '—')}</td><td>${r.p.l === 'ar' ? 'Arabe' : 'Français'}</td>
+    <td class="n">${r.ps ?? '—'}</td><td class="n">${r.fs ?? '—'}</td><td class="n">${prog(r.d)}</td><td>${lvl(r.fs ?? r.ps)}</td><td class="n">${r.p.fin?.s ? r.p.fin.s + ' / 5' : '—'}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-see="${esc(r.k)}">Détail</button> <button class="btn sec sm" data-pdf="${esc(r.k)}">PDF</button> <button class="btn sec sm danger" data-del="${esc(r.k)}" aria-label="Supprimer">✕</button></td></tr>`).join('')
+    : `<tr><td colspan="10" class="note">${R.length ? 'Aucun participant ne correspond à la recherche.' : 'Aucun résultat pour le moment. Collez les messages reçus ci-dessus.'}</td></tr>`;
+}
+$('q').addEventListener('input', render);
+
+function answers(r, Q, label) {
+  if (!r) return `<p class="note">${label} : pas encore reçu.</p>`;
+  const n = score(r, Q);
+  return `<h3>${label} : ${n} / 10 (${lvl(n)})</h3><table><thead><tr><th>N°</th><th>Thème</th><th>Question</th><th>Réponse donnée</th><th>Bonne réponse</th><th></th></tr></thead><tbody>
+    ${Q.map((q, i) => { const ok = r[i] === q[3]; return `<tr><td class="n">${i + 1}</td><td>${TH[q[0]]}</td><td>${esc(q[1])}</td><td>${r[i] == null ? '—' : esc(q[2][r[i]])}</td><td>${ok ? '<span class="note">idem</span>' : esc(q[2][q[3]])}</td><td class="ans">${ok ? '<span class="y">✓</span>' : '<span class="x">✗</span>'}</td></tr>`; }).join('')}
+  </tbody></table>`;
+}
+function themes(p) {
+  const t = (r, Q) => TH.map((_, j) => { if (!r) return '—'; const idx = Q.map((q, i) => q[0] === j ? i : -1).filter(i => i >= 0); return idx.filter(i => r[i] === Q[i][3]).length + '/' + idx.length; });
+  const a = t(p.pos?.r, POS), b = t(p.fin?.r, FIN);
+  return `<table><thead><tr><th>Thème</th><th>Avant (test)</th><th>Après (quiz)</th></tr></thead><tbody>${TH.map((x, i) => `<tr><td>${x}</td><td class="n">${a[i]}</td><td class="n">${b[i]}</td></tr>`).join('')}</tbody></table>`;
+}
+function person(k) {
+  const p = DB.people[k], ps = score(p.pos?.r, POS), fs = score(p.fin?.r, FIN);
+  return `<div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${txt(p.n)}</h2><div class="note">${txt(p.e || '—')} · ${txt(p.f || 'fonction non renseignée')} · ${txt(p.x || 'expérience non renseignée')} · ${p.l === 'ar' ? 'répondu en arabe' : 'répondu en français'}</div></div></div>
+    <div class="kp kpis" style="margin:12px 0"><div class="kpi"><b>${ps ?? '—'}${ps != null ? ' / 10' : ''}</b><span>test (${fdate(p.pos?.t)})</span></div><div class="kpi"><b>${fs ?? '—'}${fs != null ? ' / 10' : ''}</b><span>quiz (${fdate(p.fin?.t)})</span></div><div class="kpi"><b>${ps != null && fs != null ? (fs - ps > 0 ? '+' : '') + (fs - ps) : '—'}</b><span>progression</span></div><div class="kpi"><b>${p.fin?.s ? p.fin.s + ' / 5' : '—'}</b><span>satisfaction</span></div></div>
+    ${themes(p)}
+    ${p.fin?.u ? `<h3>Commentaire du participant</h3><p style="margin:0">${txt(p.fin.u)}</p>` : ''}
+    ${answers(p.pos?.r, POS, 'Test de positionnement')}
+    ${answers(p.fin?.r, FIN, 'Quiz de fin de formation')}`;
+}
+$('tab').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.see) { $('det').innerHTML = person(t.dataset.see) + '<div class="row" style="margin-top:12px"><button class="btn sec" id="detClose">Fermer</button></div>'; $('det').classList.remove('hide'); $('det').scrollIntoView({ behavior: 'smooth' }); $('detClose').onclick = () => $('det').classList.add('hide'); }
+  if (t.dataset.pdf) printIt([t.dataset.pdf], false);
+  if (t.dataset.del && confirm('Supprimer définitivement les résultats de ' + DB.people[t.dataset.del].n + ' ?')) { delete DB.people[t.dataset.del]; await save(); render(); $('det').classList.add('hide'); }
+});
+
+// ---------- PDF ----------
+const ph = t => `<div class="ph"><span class="bars"><i style="height:7px;background:#7aa8d8"></i><i style="height:11px;background:#5bb6a5"></i><i style="height:15px;background:#f6b45a"></i><i style="height:9px;background:#e0464f"></i></span><b>HRCC Consulting · Formation Comité de participation</b><span>${t} · édité le ${fdate(Date.now())} · confidentiel</span></div>`;
+function printIt(keys, summary) {
+  const R = rows(), s = stats(R); let h = '';
+  if (summary) h += `<section class="pg">${ph('Rapport des résultats')}<h1>Rapport des résultats</h1>
+    <div class="kp"><div><b>${s.n}</b>participants</div><div><b>${f1(s.ap)}</b>moyenne avant /10</div><div><b>${f1(s.af)}</b>moyenne après /10</div><div><b>${(s.ad > 0 ? '+' : '') + f1(s.ad)}</b>progression</div><div><b>${f1(s.as)}</b>satisfaction /5</div></div>
+    <h3>Synthèse par participant</h3><table><thead><tr><th>Nom</th><th>Entreprise</th><th>Fonction</th><th>Test</th><th>Quiz</th><th>Prog.</th><th>Niveau</th><th>Satisf.</th></tr></thead><tbody>
+    ${R.map(r => `<tr><td>${txt(r.p.n)}</td><td>${txt(r.p.e)}</td><td>${txt(r.p.f || '—')}</td><td class="n">${r.ps ?? '—'}</td><td class="n">${r.fs ?? '—'}</td><td class="n">${r.d == null ? '—' : (r.d > 0 ? '+' : '') + r.d}</td><td>${lvl(r.fs ?? r.ps)}</td><td class="n">${r.p.fin?.s ?? '—'}</td></tr>`).join('')}</tbody></table>
+    <h3>Réussite par question (quiz de fin)</h3><table><thead><tr><th>N°</th><th>Thème</th><th>Question</th><th>Réussite</th></tr></thead><tbody>
+    ${FIN.map((q, i) => { const F = R.filter(r => r.p.fin); const ok = F.filter(r => r.p.fin.r[i] === q[3]).length; return `<tr><td class="n">${i + 1}</td><td>${TH[q[0]]}</td><td>${esc(q[1])}</td><td class="n">${F.length ? Math.round(ok / F.length * 100) + ' %' : '—'}</td></tr>`; }).join('')}</tbody></table></section>`;
+  h += keys.map(k => `<section class="pg">${ph('Fiche individuelle')}${person(k)}</section>`).join('');
+  $('print').innerHTML = h;
+  const name = summary ? 'HRCC - Rapport des resultats CP' : 'HRCC - Resultats ' + DB.people[keys[0]].n;
+  const old = document.title; document.title = name;
+  setTimeout(() => { window.print(); document.title = old; }, 100);
+}
+$('pdfAll').onclick = () => { const R = rows(); if (!R.length) return alert('Aucun résultat à exporter.'); printIt(R.map(r => r.k), true); };
+
+// ---------- sauvegarde ----------
+$('bkOut').onclick = async () => {
+  const box = await seal(DB, KEY, SALT), blob = new Blob([JSON.stringify(box)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'hrcc-admin-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.hrcc'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showMsg('bkMsg', 'Sauvegarde téléchargée (chiffrée).', 'ok');
+};
+$('bkIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const box = JSON.parse(await f.text()); if (box.app !== 'hrcc-admin') throw new Error('format');
+    const k = box.salt === b64e(SALT) ? KEY : await derive(prompt('Mot de passe de cette sauvegarde :') || '', b64d(box.salt));
+    const other = await open(box, k); let n = 0;
+    for (const [key, p] of Object.entries(other.people || {})) { const cur = DB.people[key] || {}; DB.people[key] = { ...cur, ...p, pos: p.pos || cur.pos, fin: p.fin || cur.fin }; n++; }
+    await save(); render(); showMsg('bkMsg', n + ' participant(s) importé(s) depuis la sauvegarde.', 'ok');
+  } catch (er) { showMsg('bkMsg', er.message === 'format' ? 'Ce fichier n’est pas une sauvegarde de l’espace admin.' : 'Impossible d’ouvrir la sauvegarde : mot de passe différent ?', 'bad'); }
+};
+$('wipeAll').onclick = async () => { if (!confirm('Effacer tous les résultats de cet appareil ? Cette action est définitive.')) return; DB.people = {}; await save(); render(); $('det').classList.add('hide'); };
+
+if (!window.crypto?.subtle) { $('lkTxt').textContent = 'Cette page doit être ouverte en https (par exemple sur GitHub Pages).'; }
+else showLock();
+}
+</script>
+</body>
+</html>
