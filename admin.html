@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Espace admin – HRCC</title>
+<title>Espace admin – Atelier budget – HRCC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
 <style>
 :root{--navy:#24324A;--or:#F08A24;--ink:#1d2633;--mut:#5b6576;--line:#d9dee6;--panel:#f3f5f8;--ok:#1f8a4c;--bad:#c63b3b;--warn:#b8660f}
 *{box-sizing:border-box;min-width:0}
@@ -20,51 +21,52 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;paddin
 .brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px}
 .bars{display:flex;gap:3px;align-items:flex-end;height:22px}.bars i{width:5px;border-radius:3px;display:block}
 .tag{background:var(--or);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;letter-spacing:.5px}
-header .sp{margin-left:auto;display:flex;gap:8px}
+header .sp{margin-left:auto}
 main{padding:22px 0 60px}
 .card{background:var(--panel);border-radius:14px;padding:18px;margin-bottom:16px}
 h2{font-size:19px;margin:0 0 10px;color:var(--navy)}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
 input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-textarea{min-height:100px;resize:vertical}
+textarea{min-height:90px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{background:var(--or);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn{background:var(--or);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.dark{background:var(--navy)}
 .btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
 .btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 header .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .note{font-size:13px;color:var(--mut)}
-.msg{font-size:14px;margin-top:8px;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.msg{font-size:14px;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .kpi{background:#fff;border-radius:12px;padding:12px 14px}
-.kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:var(--mut)}
+.kpi b{display:block;font-size:22px}.kpi span{font-size:13px;color:var(--mut)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap}
 td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;background:#fff}
 td.n{text-align:right;white-space:nowrap}
+td select{min-height:34px;padding:4px 6px;width:auto}
+.rank1 td{background:#fff4e6}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--line)}
-.pill.up{background:#dff3e7;color:var(--ok)}.pill.down{background:#fbe3e3;color:var(--bad)}
 .ar{font-family:Cairo,Tahoma,sans-serif}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;font-size:14px;max-width:440px}
+.sc b{text-align:right}
 .lock{max-width:440px;margin:60px auto}
-.ans{font-size:13px}.ans .y{color:var(--ok);font-weight:600}.ans .x{color:var(--bad);font-weight:600}
 .hide{display:none!important}
-
-/* rapport imprimable */
 #print{display:none}
 @page{size:A4;margin:14mm 12mm}
 @media print{
   body>*:not(#print){display:none!important}
-  #print{display:block;font-size:10.5pt}
+  #print{display:block;font-size:10pt}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pg{break-after:page}.pg:last-child{break-after:auto}
   .ph{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--or);padding-bottom:6px;margin-bottom:10px}
-  .ph b{font-size:13pt;color:var(--navy)}.ph span{margin-left:auto;color:var(--mut);font-size:9pt}
+  .ph b{font-size:12pt;color:var(--navy)}.ph span{margin-left:auto;color:var(--mut);font-size:9pt}
   #print h1{font-size:18pt;color:var(--navy);margin:0 0 4px}
+  #print h2{font-size:15pt}
   #print h3{font-size:12pt;color:var(--navy);margin:12px 0 6px}
-  #print table{font-size:9pt;page-break-inside:auto}
-  #print tr{break-inside:avoid}
+  #print table{font-size:8.5pt}#print tr{break-inside:avoid}
   #print th{padding:5px 6px}#print td{padding:4px 6px}
   .kp{display:flex;gap:8px;margin:8px 0}.kp div{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px}.kp b{display:block;font-size:14pt}
 }
@@ -72,58 +74,49 @@ td.n{text-align:right;white-space:nowrap}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><span class="bars"><i style="height:10px;background:#7aa8d8"></i><i style="height:16px;background:#5bb6a5"></i><i style="height:22px;background:#f6b45a"></i><i style="height:13px;background:#e0464f"></i></span>HRCC · Comité de participation <span class="tag">ADMIN</span></div>
-  <div class="sp hide" id="hdrBtns"><button class="btn sec sm" id="lockBtn">Verrouiller</button></div>
+  <div class="brand"><span class="bars"><i style="height:10px;background:#7aa8d8"></i><i style="height:16px;background:#5bb6a5"></i><i style="height:22px;background:#f6b45a"></i><i style="height:13px;background:#e0464f"></i></span>HRCC · Atelier œuvres sociales <span class="tag">ADMIN</span></div>
+  <div class="sp hide" id="hdrBtns"><button class="btn sec sm" id="outBtn">Se déconnecter</button></div>
 </div></header>
 
 <main><div class="wrap">
 
-<!-- Verrouillage -->
 <section id="vLock" class="lock card">
-  <h2 id="lkTitle">Espace admin</h2>
-  <p class="note" id="lkTxt"></p>
-  <div id="lkNew" class="hide">
-    <label for="pw1">Choisissez un mot de passe (8 caractères minimum)</label><input id="pw1" type="password" autocomplete="new-password">
-    <label for="pw2" style="margin-top:10px">Retapez-le</label><input id="pw2" type="password" autocomplete="new-password">
-    <div class="row" style="margin-top:12px"><button class="btn" id="createBtn">Créer l’espace admin</button></div>
+  <h2>Espace admin</h2>
+  <div id="noUrl" class="hide"><p class="note">L’envoi automatique n’est pas encore configuré : renseignez <b>sheetUrl</b> dans le fichier <b>config.js</b> (voir INSTALLATION.md).</p></div>
+  <div id="lkForm">
+    <p class="note">Réservé aux associés HRCC. Entrez le mot de passe admin défini dans le script Google.</p>
+    <label for="pw">Mot de passe admin</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:12px"><button class="btn" id="inBtn">Se connecter</button></div>
   </div>
-  <div id="lkOpen" class="hide">
-    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
-    <div class="row" style="margin-top:12px"><button class="btn" id="openBtn">Ouvrir</button><button class="btn sec sm danger" id="resetBtn">Mot de passe oublié</button></div>
-  </div>
-  <div class="msg" id="lkMsg" role="status"></div>
+  <div class="msg" id="lkMsg" role="status" style="margin-top:8px"></div>
 </section>
 
-<!-- Espace admin -->
 <section id="vAdm" class="hide">
   <div class="card">
-    <h2>Ajouter des résultats</h2>
-    <p class="note" style="margin:0 0 8px">Collez les messages WhatsApp reçus, un ou plusieurs à la fois : test de positionnement et quiz de fin, en français ou en arabe. Les deux résultats d’une même personne sont regroupés automatiquement (même nom et même entreprise).</p>
-    <textarea id="imp"></textarea>
-    <div class="row" style="margin-top:10px"><button class="btn" id="impBtn">Ajouter</button><span class="msg" id="impMsg" role="status" style="margin:0"></span></div>
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <div style="min-width:220px"><label for="sess">Session</label><select id="sess"></select></div>
+        <div style="align-self:end"><button class="btn sec" id="refBtn">Actualiser</button></div>
+        <span class="note" id="upd" style="align-self:end;padding-bottom:10px"></span>
+      </div>
+      <button class="btn dark" id="pdfAll" style="align-self:end">Télécharger le rapport complet (PDF)</button>
+    </div>
+    <div class="kpis" id="kpis" style="margin-top:14px"></div>
   </div>
 
   <div class="card">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Vue d’ensemble</h2>
-      <button class="btn dark" id="pdfAll">Télécharger le rapport complet (PDF)</button></div>
-    <div class="kpis" id="kpis"></div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Tous les participants</h2>
-      <div style="flex:0 1 280px"><input id="q" type="search" placeholder="Rechercher un nom, une entreprise…" aria-label="Rechercher"></div></div>
-    <div class="scroll"><table id="tab"><thead><tr><th>Nom</th><th>Entreprise</th><th>Fonction</th><th>Langue</th><th>Test /10</th><th>Quiz /10</th><th>Progression</th><th>Niveau final</th><th>Satisfaction</th><th></th></tr></thead><tbody></tbody></table></div>
+    <h2>Classement des groupes</h2>
+    <p class="note" style="margin:0 0 10px">Les budgets arrivent ici automatiquement dès qu’un groupe clique sur « Valider ». La page se met à jour toute seule toutes les 30 secondes. Notez l’oral (et le temps si besoin) directement dans le tableau : c’est enregistré dans la feuille Google.</p>
+    <div class="scroll"><table id="tab"><thead><tr><th>Rang</th><th>Groupe</th><th>Rapporteur</th><th>Reçu à</th><th>Total</th><th>Écart</th><th>Auto /32</th><th>Oral /4</th><th>Temps /4</th><th>Note /40</th><th>Appréciation</th><th></th></tr></thead><tbody></tbody></table></div>
   </div>
 
   <div class="card hide" id="det"></div>
 
   <div class="card">
-    <h2>Sauvegarde et partage entre associés</h2>
-    <p class="note" style="margin:0 0 10px">Les résultats sont enregistrés <b>chiffrés</b> sur cet appareil uniquement. Pour les retrouver sur un autre ordinateur, ou les donner à un autre associé, téléchargez une sauvegarde : elle reste chiffrée et ne s’ouvre qu’avec le même mot de passe.</p>
-    <div class="row"><button class="btn sec" id="bkOut">Télécharger une sauvegarde</button>
-      <label class="btn sec" style="margin:0;color:var(--ink);font-size:15px">Importer une sauvegarde<input type="file" id="bkIn" accept=".hrcc,.json" class="hide"></label>
-      <button class="btn sec danger" id="wipeAll">Tout effacer</button></div>
-    <div class="msg" id="bkMsg" role="status"></div>
+    <h2>Ajouter un budget reçu par WhatsApp</h2>
+    <p class="note" style="margin:0 0 8px">Seulement si l’envoi automatique d’un groupe a échoué : collez ici le message qu’il vous a envoyé.</p>
+    <textarea id="imp"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sec" id="impBtn">Ajouter</button><span class="msg" id="impMsg" role="status"></span></div>
   </div>
 </section>
 </div></main>
@@ -132,218 +125,195 @@ td.n{text-align:right;white-space:nowrap}
 
 <script>
 {
-// ---------- données des questionnaires ----------
-const TH = ['Cadre légal', 'Attributions', 'Fonctionnement', 'Œuvres sociales'];
-const POS = [
- [0, 'À partir de quel effectif un comité de participation est-il institué dans un lieu de travail distinct ?', ['10 travailleurs', '20 travailleurs', '50 travailleurs', '150 travailleurs'], 1],
- [0, 'Par qui les délégués du personnel sont-ils élus ?', ['Par le syndicat le plus représentatif', 'Par la direction, sur proposition des chefs de service', 'Par les travailleurs concernés, au suffrage libre, secret et direct', 'Par l’inspection du travail'], 2],
- [0, 'Quelle est la durée du mandat des délégués du personnel ?', ['1 an', '2 ans', '3 ans', '5 ans'], 2],
- [0, 'Qui prend l’initiative d’organiser les élections des délégués du personnel ?', ['L’employeur', 'Le syndicat', 'Les travailleurs eux-mêmes', 'L’inspecteur du travail'], 0],
- [1, 'Sur l’évolution de l’emploi, l’activité et la production, le comité doit recevoir des informations de l’employeur :', ['Une fois par an, avec le bilan', 'Au moins tous les trimestres', 'Uniquement sur demande écrite du comité', 'Seulement en cas de licenciement'], 1],
- [1, 'Quand l’employeur consulte le comité sur un projet, le comité dispose pour donner son avis de :', ['48 heures', '8 jours', '15 jours', '30 jours'], 2],
- [2, 'Combien de réunions le comité tient-il au minimum chaque année avec l’employeur ?', ['Une', 'Deux', 'Quatre', 'Douze'], 2],
- [2, 'Quel crédit d’heures mensuel la loi accorde-t-elle à chaque délégué ?', ['5 heures', '10 heures', '15 heures', '20 heures'], 1],
- [3, 'Quelle est la contribution de l’employeur au financement des œuvres sociales ?', ['1 % de la masse salariale de l’année en cours', '2 % du chiffre d’affaires', '3 % de la masse salariale de l’année précédente, dont 2 % versés au compte des œuvres sociales', 'Un montant librement fixé par l’employeur'], 2],
- [3, 'En principe, qui gère les œuvres sociales de l’entreprise ?', ['L’employeur seul', 'Le comité de participation', 'Le syndicat', 'Une commission désignée par la direction'], 1]
+const C = window.HRCC_CONFIG || {};
+const cfg = { bud: +C.budget || 6000000, eff: +C.effectif || 381, end: C.heureLimite || '' };
+const RUB = [
+ ['Aide scolaire',3000,8000],['Aïd El Adha',5000,10000],['Décès (salarié / famille)',30000,50000],
+ ['Mariage',10000,30000],['Naissance',10000,30000],['Circoncision',null,null],
+ ['Maladie grave',20000,40000],['Handicap',null,null],['Retraite',null,null],
+ ['Colonie de vacances',null,null],['Sorties familiales',null,null],['Activités sportives',null,null],
+ ['Aide exceptionnelle',null,null],['Aïd El Fitr',null,null],['Rentrée sociale',null,null],
+ ['Cadeaux de fin d’année',null,null],['Femmes (8 mars)',null,null],['Transport / mobilité',null,null],['Logement (aide)',null,null]
 ];
-const FIN = [
- [0, 'Une entreprise compte 300 travailleurs sur un seul lieu de travail. Combien de délégués du personnel doit-elle avoir ?', ['1', '2', '4', '6'], 2],
- [0, 'Pour être éligible comme délégué du personnel, un travailleur doit notamment :', ['Avoir au moins 18 ans et 6 mois d’ancienneté', 'Avoir au moins 21 ans révolus et un an d’ancienneté dans l’organisme', 'Être adhérent au syndicat de l’entreprise', 'Être titulaire d’un poste d’encadrement'], 1],
- [0, 'Une entreprise a plusieurs lieux de travail distincts, chacun avec son comité. Que prévoit la loi en plus ?', ['Rien : chaque comité reste indépendant', 'Un comité de participation au siège de l’organisme employeur', 'La fusion obligatoire de tous les comités', 'Une commission nommée par la direction générale'], 1],
- [0, 'Un délégué commet une faute professionnelle sans lien avec son mandat. Que dit le principe de protection ?', ['Il ne peut jamais être sanctionné pendant son mandat', 'Il ne peut être sanctionné que par l’inspecteur du travail', 'Protégé pour ses activités de représentation ; une faute sans lien reste sanctionnable, dans le respect des procédures', 'Il perd automatiquement son mandat'], 2],
- [1, 'Lequel de ces sujets doit être soumis à l’avis préalable du comité ?', ['Le recrutement d’un salarié à un poste vacant', 'Le plan de formation professionnelle de l’entreprise', 'Le prix de vente des produits', 'La nomination d’un directeur'], 1],
- [1, 'Le comité constate des manquements aux règles d’hygiène et de sécurité. Que lui permet la loi ?', ['Arrêter lui-même l’activité de l’atelier', 'Sanctionner le responsable de l’atelier', 'Engager toute action appropriée auprès de l’employeur pour faire respecter les règles', 'Rien : ce sujet relève uniquement de la direction'], 2],
- [2, 'Les heures de délégation utilisées par un délégué pour son mandat sont :', ['Déduites de son salaire', 'Récupérées en fin de mois', 'Rémunérées comme du temps de travail effectif', 'Payées par le syndicat'], 2],
- [2, 'Le directeur présente au comité des informations confidentielles. Les délégués :', ['Peuvent les communiquer librement aux travailleurs', 'Sont tenus au secret professionnel sur ces informations', 'Doivent les transmettre à l’inspection du travail', 'Peuvent les publier s’ils citent la source'], 1],
- [3, 'Le fonds des œuvres sociales peut-il servir à verser une prime de rendement ?', ['Oui, si le comité le décide', 'Oui, si l’employeur est d’accord', 'Non : il finance des prestations sociales, pas des éléments de rémunération', 'Oui, à condition de ne pas dépasser 2 %'], 2],
- [3, 'Un travailleur perd un proche et demande une aide exceptionnelle. De quoi relève-t-elle ?', ['Du salaire', 'Des œuvres sociales', 'De l’indemnité de licenciement', 'De l’assurance chômage'], 1]
-];
-
-// ---------- outils ----------
+const FORBID = /salaire|rémunération du personnel|personnel de gestion|équipement|investissement|véhicule|mobilier|travaux|construction|أجور|رواتب|مستخدمي التسيير|تجهيز|معدات|استثمار|سيار|مركب|أثاث|أشغال|بناء/i;
+const FAIR = /enfant|ancienneté|revenu|salaire|situation|charge|famil|plafond|catégor|conjoint|handicap|scolar|bulletin|justificatif|unique|par an|une fois|طفل|أطفال|أبناء|ولد|أولاد|أقدمية|دخل|أجر|وضعي|حالة|تكفل|عائل|أسر|سقف|حد أقصى|فئة|صنف|زوج|إعاقة|تمدرس|مدرس|كشف|شهادة|وثيق|مبرر|مرة واحدة|في السنة|سنوي/i;
+const LBL = { c1: '1. Complétude', c2: '2. Réalisme budgétaire', c3: '3. Clarté des conditions', c4: '4. Justification', c5: '5. Cohérence des montants', c6: '6. Équité des critères', c7: '7. Innovation', c8: '8. Gestion de l’écart' };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const isAr = s => /[\u0600-\u06FF]/.test(s || '');
-const txt = s => isAr(s) ? `<span class="ar" dir="rtl">${esc(s)}</span>` : esc(s);
-const lvl = n => n == null ? '—' : n >= 9 ? 'Expert' : n >= 7 ? 'Confirmé' : n >= 4 ? 'Intermédiaire' : 'Débutant';
-const score = (r, Q) => Array.isArray(r) ? Q.reduce((a, q, i) => a + (r[i] === q[3] ? 1 : 0), 0) : null;
-const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-const keyOf = o => norm(o.n) + '|' + norm(o.e);
-const fdate = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
-const b64e = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
-const b64d = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
-const decode = c => JSON.parse(new TextDecoder().decode(b64d(c.split('.')[1])));
+const txt = s => /[\u0600-\u06FF]/.test(s || '') ? `<span class="ar" dir="rtl">${esc(s)}</span>` : esc(s);
+const fmt = n => (Math.round(n || 0)).toLocaleString('fr-FR').replace(/\s/g, ' ') + ' DA';
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.,-]/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const hm = t => t ? new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+const gName = id => 'Groupe ' + String(id).replace('g', '');
+const appr = n => n >= 37 ? 'Excellent' : n >= 29 ? 'Bien' : n >= 21 ? 'Passable' : n >= 13 ? 'Fragile' : 'Insuffisant';
+const lineTot = l => l.d === 'Supprimer' ? 0 : num(l.b) * num(l.u);
+function totals(s) { const lines = (s.lines || []).reduce((a, l) => a + lineTot(l), 0), inno = (s.inno || []).reduce((a, i) => a + num(i.m), 0), res = num(s.res); return { lines, inno, res, all: lines + inno + res }; }
+function scoreOf(s) {
+  s = { lines: [], inno: [], dec: '', decTxt: '', ...s };
+  const B = cfg.bud, t = totals(s), d = {}, L = RUB.map((_, i) => ({ d: '', b: '', u: '', c: '', j: '', ...(s.lines[i] || {}) }));
+  const filled = L.filter(l => l.d && (l.d === 'Supprimer' ? l.j.trim().length >= 10 : lineTot(l) > 0)).length;
+  d.c1 = filled >= 19 ? 4 : filled >= 17 ? 3 : filled >= 14 ? 2 : filled >= 10 ? 1 : 0;
+  const r = t.all / B;
+  d.c2 = r >= .9 && r <= 1 ? 4 : (r >= .85 && r < .9) ? 3 : ((r >= .8 && r < .85) || (r > 1 && r <= 1.03)) ? 2 : ((r >= .7 && r < .8) || (r > 1.03 && r <= 1.1)) ? 1 : 0;
+  const act = L.filter(l => l.d && l.d !== 'Supprimer');
+  const sc = p => p >= .95 ? 4 : p >= .8 ? 3 : p >= .6 ? 2 : p >= .4 ? 1 : 0;
+  d.c3 = sc(L.filter(l => (l.d && l.d !== 'Supprimer' && l.c.trim().length >= 15) || (l.d === 'Supprimer' && l.j.trim().length >= 10)).length / RUB.length);
+  d.c4 = sc(L.filter(l => l.d && l.j.trim().length >= 20).length / RUB.length);
+  const ref = RUB.map((r, i) => [r, L[i]]).filter(([r]) => r[1]);
+  d.c5 = sc(ref.filter(([r, l]) => l.d && l.d !== 'Supprimer' && num(l.u) >= r[1] * .8 && num(l.u) <= r[2] * 1.2).length / ref.length);
+  const fair = act.filter(l => FAIR.test(l.c)).length;
+  d.c6 = fair >= 10 ? 4 : fair >= 7 ? 3 : fair >= 4 ? 2 : fair >= 2 ? 1 : 0;
+  const inn = s.inno.filter(i => (i.t || '').trim().length >= 8 && num(i.m) > 0 && (i.j || '').trim().length >= 10 && !FORBID.test(i.t)).length;
+  d.c7 = inn >= 3 ? 4 : inn === 2 ? 3 : inn === 1 ? 2 : 0;
+  d.c8 = !s.dec ? 0 : t.all > B ? 1 : ((s.decTxt || '').trim().length >= 20 ? 4 : 3);
+  return { d, auto: Object.values(d).reduce((a, v) => a + v, 0), t };
+}
+function autoTime(at) {
+  if (!cfg.end || !at) return null;
+  const [h, m] = cfg.end.split(':').map(Number), dl = new Date(at); dl.setHours(h, m, 0, 0);
+  const late = (at - dl.getTime()) / 60000;
+  return late <= 0 ? 4 : late <= 5 ? 3 : late <= 10 ? 2 : late <= 15 ? 1 : 0;
+}
 
-// ---------- coffre chiffré (AES-GCM, clé dérivée du mot de passe) ----------
-const VKEY = 'hrcc-admin-vault';
-let KEY = null, SALT = null, DB = { people: {} }, timer = null;
-async function derive(pw, salt) {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+// ---------- échanges avec la feuille Google ----------
+let KEY = sessionStorage.getItem('hrcc-admin-key') || '', ROWS = [], sel = '', timer = null;
+async function api(body) {
+  const r = await fetch(C.sheetUrl, { method: 'POST', body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok && j.error === 'unauthorized') { logout('Mot de passe incorrect.'); throw new Error('unauthorized'); }
+  if (!j.ok) throw new Error(j.error || 'erreur');
+  return j;
 }
-async function seal(obj, key, salt) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj))));
-  return { v: 1, app: 'hrcc-admin', salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) };
-}
-async function open(box, key) {
-  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(box.iv) }, key, b64d(box.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-async function save() { localStorage.setItem(VKEY, JSON.stringify(await seal(DB, KEY, SALT))); }
-const stored = () => { try { return JSON.parse(localStorage.getItem(VKEY) || 'null'); } catch (e) { return null; } };
-
-function showLock(m = '', cls = '') {
-  KEY = null; DB = { people: {} };
-  $('vAdm').classList.add('hide'); $('hdrBtns').classList.add('hide'); $('vLock').classList.remove('hide');
-  $('print').innerHTML = ''; $('det').classList.add('hide');
-  const has = !!stored();
-  $('lkNew').classList.toggle('hide', has); $('lkOpen').classList.toggle('hide', !has);
-  $('lkTitle').textContent = has ? 'Espace admin verrouillé' : 'Créer l’espace admin';
-  $('lkTxt').textContent = has ? 'Entrez le mot de passe des associés pour voir les résultats.' : 'Première ouverture sur cet appareil. Choisissez le mot de passe des associés : il chiffre les résultats enregistrés ici. Il ne peut pas être récupéré s’il est perdu.';
-  $('lkMsg').textContent = m; $('lkMsg').className = 'msg ' + cls;
-  ['pw', 'pw1', 'pw2'].forEach(id => $(id).value = '');
-  setTimeout(() => (has ? $('pw') : $('pw1')).focus(), 50);
+async function load(first) {
+  $('refBtn').disabled = true;
+  try {
+    const j = await api({ action: 'list', key: KEY });
+    ROWS = j.rows; if (first) { sessionStorage.setItem('hrcc-admin-key', KEY); showAdm(); }
+    render(); $('upd').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  } catch (e) {
+    if (e.message !== 'unauthorized') { if (first) $('lkMsg').textContent = 'Connexion impossible à la feuille Google. Vérifiez l’adresse dans config.js.'; else $('upd').textContent = 'Mise à jour impossible (connexion ?).'; }
+  }
+  $('refBtn').disabled = false;
 }
 function showAdm() {
   $('vLock').classList.add('hide'); $('vAdm').classList.remove('hide'); $('hdrBtns').classList.remove('hide');
-  render(); poke();
+  clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(false); }, 30000);
 }
-function poke() { clearTimeout(timer); timer = setTimeout(() => showLock('Verrouillé automatiquement après 20 minutes sans activité.'), 20 * 60 * 1000); }
-['click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (KEY) poke(); }));
-
-$('createBtn').onclick = async () => {
-  const a = $('pw1').value, b = $('pw2').value;
-  if (a.length < 8) return showMsg('lkMsg', 'Le mot de passe doit faire au moins 8 caractères.', 'bad');
-  if (a !== b) return showMsg('lkMsg', 'Les deux mots de passe ne sont pas identiques.', 'bad');
-  SALT = crypto.getRandomValues(new Uint8Array(16)); KEY = await derive(a, SALT); DB = { people: {} };
-  await save(); showAdm();
-};
-$('openBtn').onclick = async () => {
-  const box = stored(); if (!box) return showLock();
-  showMsg('lkMsg', 'Ouverture…');
-  try { SALT = b64d(box.salt); const k = await derive($('pw').value, SALT); DB = await open(box, k); KEY = k; DB.people = DB.people || {}; showAdm(); }
-  catch (e) { showMsg('lkMsg', 'Mot de passe incorrect.', 'bad'); $('pw').select(); }
-};
-$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('openBtn').click(); });
-$('pw2').addEventListener('keydown', e => { if (e.key === 'Enter') $('createBtn').click(); });
-$('resetBtn').onclick = () => {
-  if (!confirm('Sans le mot de passe, les résultats enregistrés sur cet appareil ne peuvent pas être lus. Les effacer et recréer un espace admin vide ?\n\n(Une sauvegarde téléchargée auparavant pourra être réimportée avec l’ancien mot de passe.)')) return;
-  localStorage.removeItem(VKEY); showLock('Espace effacé. Choisissez un nouveau mot de passe.');
-};
-$('lockBtn').onclick = () => showLock('Espace verrouillé.');
-function showMsg(id, m, cls = '') { $(id).textContent = m; $(id).className = 'msg ' + cls; }
-
-// ---------- import des codes ----------
-$('impBtn').onclick = async () => {
-  const codes = $('imp').value.match(/(POSCP1|FINCP1)\.[A-Za-z0-9_-]+/g) || []; let a = 0, b = 0, ko = 0;
-  for (const c of codes) {
-    try {
-      const o = decode(c); if (!o.n || !Array.isArray(o.r) || o.r.length !== 10) throw 0;
-      const k = keyOf(o), p = DB.people[k] || (DB.people[k] = { n: o.n.trim().replace(/\s+/g, ' '), e: (o.e || '').trim() });
-      if (o.f) p.f = o.f; if (o.x) p.x = o.x; if (o.l === 'ar') p.l = 'ar'; else if (!p.l) p.l = 'fr';
-      if (c.startsWith('POSCP1')) { p.pos = { r: o.r, t: o.t }; a++; } else { p.fin = { r: o.r, s: o.s, u: o.u || '', t: o.t }; b++; }
-    } catch (e) { ko++; }
-  }
-  await save(); render();
-  showMsg('impMsg', codes.length ? `${a} test(s) et ${b} quiz ajouté(s)${ko ? `, ${ko} code(s) illisible(s)` : ''}.` : 'Aucun code reconnu dans le texte collé.', codes.length && !ko ? 'ok' : (codes.length ? '' : 'bad'));
-  if (a + b) $('imp').value = '';
-};
+function logout(m) {
+  KEY = ''; sessionStorage.removeItem('hrcc-admin-key'); ROWS = []; clearInterval(timer);
+  $('vAdm').classList.add('hide'); $('hdrBtns').classList.add('hide'); $('vLock').classList.remove('hide');
+  $('print').innerHTML = ''; $('det').classList.add('hide'); $('pw').value = '';
+  $('lkMsg').textContent = m || ''; $('lkMsg').className = 'msg ' + (m && m.includes('incorrect') ? 'bad' : '');
+}
+$('inBtn').onclick = () => { KEY = $('pw').value; if (!KEY) return; $('lkMsg').textContent = 'Connexion…'; $('lkMsg').className = 'msg'; load(true); };
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('inBtn').click(); });
+$('outBtn').onclick = () => logout('Vous êtes déconnecté.');
+$('refBtn').onclick = () => load(false);
 
 // ---------- affichage ----------
-function rows() {
-  return Object.entries(DB.people).map(([k, p]) => {
-    const ps = score(p.pos?.r, POS), fs = score(p.fin?.r, FIN);
-    return { k, p, ps, fs, d: ps != null && fs != null ? fs - ps : null };
-  }).sort((x, y) => (y.fs ?? -1) - (x.fs ?? -1) || x.p.n.localeCompare(y.p.n, 'fr'));
+function rowsOf() {
+  const s = $('sess').value;
+  return ROWS.filter(r => !s || r.session === s).map(r => {
+    const sc = scoreOf(r.data), at = r.data.submittedAt || r.at, tps = r.tps ?? autoTime(at);
+    return { ...r, sc, atx: at, tpsv: tps, tot: sc.auto + (r.oral ?? 0) + (tps ?? 0) };
+  }).sort((a, b) => b.tot - a.tot || a.atx - b.atx);
 }
-function stats(R) {
-  const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
-  const P = R.filter(r => r.ps != null), F = R.filter(r => r.fs != null), B = R.filter(r => r.d != null), S = R.filter(r => r.p.fin?.s);
-  return { n: R.length, np: P.length, nf: F.length, ap: avg(P.map(r => r.ps)), af: avg(F.map(r => r.fs)), ad: avg(B.map(r => r.d)), as: avg(S.map(r => r.p.fin.s)) };
-}
-const f1 = v => v == null ? '—' : v.toFixed(1).replace('.', ',');
-const prog = d => d == null ? '—' : `<span class="pill ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${d}</span>`;
 function render() {
-  const R = rows(), s = stats(R), q = norm($('q').value);
-  $('kpis').innerHTML = [[s.n, 'participants'], [s.np, 'tests de positionnement'], [s.nf, 'quiz de fin'], [f1(s.ap) + (s.ap != null ? ' / 10' : ''), 'moyenne avant'], [f1(s.af) + (s.af != null ? ' / 10' : ''), 'moyenne après'], [(s.ad > 0 ? '+' : '') + f1(s.ad), 'progression moyenne'], [f1(s.as) + (s.as != null ? ' / 5' : ''), 'satisfaction moyenne']]
-    .map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
-  const V = R.filter(r => !q || norm(r.p.n + ' ' + r.p.e + ' ' + (r.p.f || '')).includes(q));
-  $('tab').tBodies[0].innerHTML = V.length ? V.map(r => `<tr>
-    <td><b>${txt(r.p.n)}</b></td><td>${txt(r.p.e)}</td><td>${txt(r.p.f || '—')}</td><td>${r.p.l === 'ar' ? 'Arabe' : 'Français'}</td>
-    <td class="n">${r.ps ?? '—'}</td><td class="n">${r.fs ?? '—'}</td><td class="n">${prog(r.d)}</td><td>${lvl(r.fs ?? r.ps)}</td><td class="n">${r.p.fin?.s ? r.p.fin.s + ' / 5' : '—'}</td>
-    <td style="white-space:nowrap"><button class="btn sec sm" data-see="${esc(r.k)}">Détail</button> <button class="btn sec sm" data-pdf="${esc(r.k)}">PDF</button> <button class="btn sec sm danger" data-del="${esc(r.k)}" aria-label="Supprimer">✕</button></td></tr>`).join('')
-    : `<tr><td colspan="10" class="note">${R.length ? 'Aucun participant ne correspond à la recherche.' : 'Aucun résultat pour le moment. Collez les messages reçus ci-dessus.'}</td></tr>`;
+  const ss = [...new Set(ROWS.map(r => r.session || ''))].sort((a, b) => Math.max(...ROWS.filter(r => r.session === b).map(r => r.at || 0)) - Math.max(...ROWS.filter(r => r.session === a).map(r => r.at || 0)));
+  const cur = $('sess').value || (ss.includes(C.session) ? C.session : ss[0] || '');
+  $('sess').innerHTML = ss.map(s => `<option value="${esc(s)}">${esc(s || '(sans nom)')} – ${ROWS.filter(r => (r.session || '') === s).length} groupe(s)</option>`).join('') + (ss.length > 1 ? '<option value="">Toutes les sessions</option>' : '');
+  $('sess').value = ss.includes(cur) || cur === '' ? cur : ss[0] || '';
+  const R = rowsOf(), avg = R.length ? R.reduce((a, r) => a + r.tot, 0) / R.length : 0;
+  $('kpis').innerHTML = [[R.length, 'budgets reçus'], [R.length ? avg.toFixed(1).replace('.', ',') + ' / 40' : '—', 'note moyenne'], [R[0] ? gName(R[0].gid) : '—', 'en tête'], [R.length ? fmt(R.reduce((a, r) => a + r.sc.t.all, 0) / R.length) : '—', 'budget moyen'], [fmt(cfg.bud), 'enveloppe']]
+    .map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const opt = (v, kind, id) => `<select data-${kind}="${esc(id)}" aria-label="${kind === 'oral' ? 'Note orale' : 'Note de temps'}">${['', 0, 1, 2, 3, 4].map(x => `<option value="${x}" ${String(v ?? '') === String(x) ? 'selected' : ''}>${x === '' ? '—' : x}</option>`).join('')}</select>`;
+  $('tab').tBodies[0].innerHTML = R.length ? R.map((r, i) => `<tr class="${i === 0 ? 'rank1' : ''}">
+    <td class="n">${i + 1}</td><td><b>${esc(gName(r.gid))}</b> <span class="pill">${r.l === 'ar' ? 'AR' : 'FR'}</span></td><td>${txt(r.rap || '—')}</td><td>${hm(r.atx)}</td>
+    <td class="n">${fmt(r.sc.t.all)}</td><td class="n">${((r.sc.t.all - cfg.bud) / cfg.bud * 100).toFixed(1)} %</td><td class="n">${r.sc.auto}</td>
+    <td>${opt(r.oral, 'oral', r.id)}</td><td>${r.tps == null && r.tpsv != null ? `<span class="note" title="calculée avec l’heure limite">${r.tpsv} auto</span> ` : ''}${opt(r.tps, 'tps', r.id)}</td>
+    <td class="n"><b>${r.tot}</b></td><td>${appr(r.tot)}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-see="${esc(r.id)}">Détail</button> <button class="btn sec sm" data-pdf="${esc(r.id)}">PDF</button> <button class="btn sec sm danger" data-del="${esc(r.id)}" aria-label="Supprimer">✕</button></td></tr>`).join('')
+    : '<tr><td colspan="12" class="note">Aucun budget reçu pour cette session. Ils apparaîtront ici dès qu’un groupe aura validé.</td></tr>';
+  if (sel && !$('det').classList.contains('hide')) { const r = R.find(x => x.id === sel); if (r) $('det').innerHTML = detail(r) + closeBtn; }
 }
-$('q').addEventListener('input', render);
-
-function answers(r, Q, label) {
-  if (!r) return `<p class="note">${label} : pas encore reçu.</p>`;
-  const n = score(r, Q);
-  return `<h3>${label} : ${n} / 10 (${lvl(n)})</h3><table><thead><tr><th>N°</th><th>Thème</th><th>Question</th><th>Réponse donnée</th><th>Bonne réponse</th><th></th></tr></thead><tbody>
-    ${Q.map((q, i) => { const ok = r[i] === q[3]; return `<tr><td class="n">${i + 1}</td><td>${TH[q[0]]}</td><td>${esc(q[1])}</td><td>${r[i] == null ? '—' : esc(q[2][r[i]])}</td><td>${ok ? '<span class="note">idem</span>' : esc(q[2][q[3]])}</td><td class="ans">${ok ? '<span class="y">✓</span>' : '<span class="x">✗</span>'}</td></tr>`; }).join('')}
-  </tbody></table>`;
+$('sess').onchange = render;
+const closeBtn = '<div class="row" style="margin-top:12px"><button class="btn sec" data-close="1">Fermer</button></div>';
+function detail(r) {
+  const s = r.data, L = s.lines || [];
+  return `<h2 style="margin:0">${esc(gName(r.gid))} · ${txt(r.rap || 'rapporteur non renseigné')}</h2>
+    <div class="note">${r.l === 'ar' ? 'Page arabe' : 'Page française'} · session ${esc(r.session || '—')} · reçu le ${hm(r.atx)}</div>
+    <div class="kp kpis" style="margin:12px 0"><div class="kpi"><b>${r.tot} / 40</b><span>${appr(r.tot)}</span></div><div class="kpi"><b>${r.sc.auto} / 32</b><span>note automatique</span></div><div class="kpi"><b>${r.oral ?? '—'} / 4</b><span>oral</span></div><div class="kpi"><b>${r.tpsv ?? '—'} / 4</b><span>temps</span></div><div class="kpi"><b>${fmt(r.sc.t.all)}</b><span>total du budget</span></div></div>
+    <div class="sc" style="margin-bottom:12px">${Object.keys(LBL).map(k => `<span>${LBL[k]}</span><b>${r.sc.d[k]} / 4</b>`).join('')}</div>
+    <div class="scroll"><table><thead><tr><th>Rubrique</th><th>Décision</th><th>Montant</th><th>Conditions d’attribution</th><th>Motivation</th></tr></thead><tbody>
+    ${RUB.map((x, i) => { const l = L[i] || {}; return `<tr><td>${esc(x[0])}</td><td>${esc(l.d || '—')}</td><td class="n">${fmt(lineTot(l))}<br><span class="note">${esc(l.b || 0)} × ${fmt(num(l.u))}</span></td><td>${txt(l.c || '')}</td><td>${txt(l.j || '')}</td></tr>`; }).join('')}
+    ${(s.inno || []).map((x, k) => x.t ? `<tr><td>Action innovante ${'ABC'[k]}</td><td>Créer</td><td class="n">${fmt(num(x.m))}</td><td>${txt(x.t)}</td><td>${txt(x.j)}</td></tr>` : '').join('')}
+    <tr><td>Réserve pour imprévus</td><td>—</td><td class="n">${fmt(num(s.res))}</td><td colspan="2">${esc(s.dec || '')}${s.decTxt ? ' – ' + txt(s.decTxt) : ''}</td></tr>
+    <tr><td><b>Total</b></td><td></td><td class="n"><b>${fmt(r.sc.t.all)}</b></td><td colspan="2" class="note">Écart avec l’enveloppe : ${fmt(cfg.bud - r.sc.t.all)}</td></tr>
+    </tbody></table></div>`;
 }
-function themes(p) {
-  const t = (r, Q) => TH.map((_, j) => { if (!r) return '—'; const idx = Q.map((q, i) => q[0] === j ? i : -1).filter(i => i >= 0); return idx.filter(i => r[i] === Q[i][3]).length + '/' + idx.length; });
-  const a = t(p.pos?.r, POS), b = t(p.fin?.r, FIN);
-  return `<table><thead><tr><th>Thème</th><th>Avant (test)</th><th>Après (quiz)</th></tr></thead><tbody>${TH.map((x, i) => `<tr><td>${x}</td><td class="n">${a[i]}</td><td class="n">${b[i]}</td></tr>`).join('')}</tbody></table>`;
-}
-function person(k) {
-  const p = DB.people[k], ps = score(p.pos?.r, POS), fs = score(p.fin?.r, FIN);
-  return `<div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${txt(p.n)}</h2><div class="note">${txt(p.e || '—')} · ${txt(p.f || 'fonction non renseignée')} · ${txt(p.x || 'expérience non renseignée')} · ${p.l === 'ar' ? 'répondu en arabe' : 'répondu en français'}</div></div></div>
-    <div class="kp kpis" style="margin:12px 0"><div class="kpi"><b>${ps ?? '—'}${ps != null ? ' / 10' : ''}</b><span>test (${fdate(p.pos?.t)})</span></div><div class="kpi"><b>${fs ?? '—'}${fs != null ? ' / 10' : ''}</b><span>quiz (${fdate(p.fin?.t)})</span></div><div class="kpi"><b>${ps != null && fs != null ? (fs - ps > 0 ? '+' : '') + (fs - ps) : '—'}</b><span>progression</span></div><div class="kpi"><b>${p.fin?.s ? p.fin.s + ' / 5' : '—'}</b><span>satisfaction</span></div></div>
-    ${themes(p)}
-    ${p.fin?.u ? `<h3>Commentaire du participant</h3><p style="margin:0">${txt(p.fin.u)}</p>` : ''}
-    ${answers(p.pos?.r, POS, 'Test de positionnement')}
-    ${answers(p.fin?.r, FIN, 'Quiz de fin de formation')}`;
-}
-$('tab').addEventListener('click', async e => {
-  const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.see) { $('det').innerHTML = person(t.dataset.see) + '<div class="row" style="margin-top:12px"><button class="btn sec" id="detClose">Fermer</button></div>'; $('det').classList.remove('hide'); $('det').scrollIntoView({ behavior: 'smooth' }); $('detClose').onclick = () => $('det').classList.add('hide'); }
-  if (t.dataset.pdf) printIt([t.dataset.pdf], false);
-  if (t.dataset.del && confirm('Supprimer définitivement les résultats de ' + DB.people[t.dataset.del].n + ' ?')) { delete DB.people[t.dataset.del]; await save(); render(); $('det').classList.add('hide'); }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.close) { $('det').classList.add('hide'); sel = ''; }
+  const R = rowsOf();
+  if (b.dataset.see) { sel = b.dataset.see; $('det').innerHTML = detail(R.find(r => r.id === sel)) + closeBtn; $('det').classList.remove('hide'); $('det').scrollIntoView({ behavior: 'smooth' }); }
+  if (b.dataset.pdf) printIt([R.find(r => r.id === b.dataset.pdf)], false);
+  if (b.dataset.del) {
+    const r = R.find(x => x.id === b.dataset.del);
+    if (!confirm(`Supprimer définitivement le budget du ${gName(r.gid)} (${r.rap || 'sans rapporteur'}) de la feuille Google ?`)) return;
+    try { await api({ action: 'delete', key: KEY, id: r.id }); ROWS = ROWS.filter(x => x.id !== r.id); render(); } catch (er) { alert('Suppression impossible : ' + er.message); }
+  }
+});
+$('tab').addEventListener('change', async e => {
+  const el = e.target, kind = el.dataset.oral ? 'oral' : el.dataset.tps ? 'tps' : ''; if (!kind) return;
+  const id = el.dataset[kind], v = el.value === '' ? null : +el.value, r = ROWS.find(x => x.id === id);
+  el.disabled = true;
+  try { await api({ action: 'grade', key: KEY, id, [kind]: v }); r[kind] = v; render(); } catch (er) { alert('Note non enregistrée : ' + er.message); el.disabled = false; }
 });
 
+// ---------- secours WhatsApp ----------
+const b64d = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+async function decode(code) {
+  const [v, body] = code.split('.'); let u = b64d(body);
+  if (v === 'HRCC1') { const st = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); u = new Uint8Array(await new Response(st).arrayBuffer()); }
+  return JSON.parse(new TextDecoder().decode(u));
+}
+$('impBtn').onclick = async () => {
+  const codes = $('imp').value.match(/HRCC[01]\.[A-Za-z0-9_-]+/g) || []; let ok = 0, ko = 0;
+  for (const c of codes) {
+    try {
+      const o = await decode(c); if (!o.gid || !Array.isArray(o.lines)) throw 0;
+      const { gid, l, ...data } = o; const sc = scoreOf(data);
+      await api({ action: 'submit', id: o.sid || ('wa-' + gid + '-' + (o.submittedAt || Date.now())), session: $('sess').value || C.session || '', gid, l: l === 'ar' ? 'ar' : 'fr', rap: o.rap, total: sc.t.all, auto: sc.auto, data });
+      ok++;
+    } catch (e) { ko++; }
+  }
+  $('impMsg').textContent = codes.length ? `${ok} budget(s) ajouté(s)${ko ? `, ${ko} code(s) illisible(s)` : ''}.` : 'Aucun code reconnu dans le texte collé.';
+  $('impMsg').className = 'msg ' + (ok && !ko ? 'ok' : 'bad');
+  if (ok) { $('imp').value = ''; load(false); }
+};
+
 // ---------- PDF ----------
-const ph = t => `<div class="ph"><span class="bars"><i style="height:7px;background:#7aa8d8"></i><i style="height:11px;background:#5bb6a5"></i><i style="height:15px;background:#f6b45a"></i><i style="height:9px;background:#e0464f"></i></span><b>HRCC Consulting · Formation Comité de participation</b><span>${t} · édité le ${fdate(Date.now())} · confidentiel</span></div>`;
-function printIt(keys, summary) {
-  const R = rows(), s = stats(R); let h = '';
-  if (summary) h += `<section class="pg">${ph('Rapport des résultats')}<h1>Rapport des résultats</h1>
-    <div class="kp"><div><b>${s.n}</b>participants</div><div><b>${f1(s.ap)}</b>moyenne avant /10</div><div><b>${f1(s.af)}</b>moyenne après /10</div><div><b>${(s.ad > 0 ? '+' : '') + f1(s.ad)}</b>progression</div><div><b>${f1(s.as)}</b>satisfaction /5</div></div>
-    <h3>Synthèse par participant</h3><table><thead><tr><th>Nom</th><th>Entreprise</th><th>Fonction</th><th>Test</th><th>Quiz</th><th>Prog.</th><th>Niveau</th><th>Satisf.</th></tr></thead><tbody>
-    ${R.map(r => `<tr><td>${txt(r.p.n)}</td><td>${txt(r.p.e)}</td><td>${txt(r.p.f || '—')}</td><td class="n">${r.ps ?? '—'}</td><td class="n">${r.fs ?? '—'}</td><td class="n">${r.d == null ? '—' : (r.d > 0 ? '+' : '') + r.d}</td><td>${lvl(r.fs ?? r.ps)}</td><td class="n">${r.p.fin?.s ?? '—'}</td></tr>`).join('')}</tbody></table>
-    <h3>Réussite par question (quiz de fin)</h3><table><thead><tr><th>N°</th><th>Thème</th><th>Question</th><th>Réussite</th></tr></thead><tbody>
-    ${FIN.map((q, i) => { const F = R.filter(r => r.p.fin); const ok = F.filter(r => r.p.fin.r[i] === q[3]).length; return `<tr><td class="n">${i + 1}</td><td>${TH[q[0]]}</td><td>${esc(q[1])}</td><td class="n">${F.length ? Math.round(ok / F.length * 100) + ' %' : '—'}</td></tr>`; }).join('')}</tbody></table></section>`;
-  h += keys.map(k => `<section class="pg">${ph('Fiche individuelle')}${person(k)}</section>`).join('');
+const ph = t => `<div class="ph"><span class="bars"><i style="height:7px;background:#7aa8d8"></i><i style="height:11px;background:#5bb6a5"></i><i style="height:15px;background:#f6b45a"></i><i style="height:9px;background:#e0464f"></i></span><b>HRCC Consulting · Atelier budget des œuvres sociales</b><span>${t} · édité le ${new Date().toLocaleDateString('fr-FR')} · confidentiel</span></div>`;
+function printIt(list, summary) {
+  const R = rowsOf(); let h = '';
+  if (summary) {
+    const avg = R.length ? R.reduce((a, r) => a + r.tot, 0) / R.length : 0;
+    h += `<section class="pg">${ph('Rapport de l’atelier')}<h1>Atelier budget des œuvres sociales</h1><div class="note">Session : ${esc($('sess').value || 'toutes')} · enveloppe ${fmt(cfg.bud)} · effectif ${cfg.eff}</div>
+    <div class="kp"><div><b>${R.length}</b>budgets reçus</div><div><b>${avg.toFixed(1).replace('.', ',')}</b>note moyenne /40</div><div><b>${R[0] ? gName(R[0].gid) : '—'}</b>en tête</div></div>
+    <h3>Classement</h3><table><thead><tr><th>Rang</th><th>Groupe</th><th>Rapporteur</th><th>Total</th><th>Écart</th><th>Auto</th><th>Oral</th><th>Temps</th><th>/40</th><th>Appréciation</th></tr></thead><tbody>
+    ${R.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${gName(r.gid)} (${r.l.toUpperCase()})</td><td>${txt(r.rap || '—')}</td><td class="n">${fmt(r.sc.t.all)}</td><td class="n">${((r.sc.t.all - cfg.bud) / cfg.bud * 100).toFixed(1)} %</td><td class="n">${r.sc.auto}</td><td class="n">${r.oral ?? '—'}</td><td class="n">${r.tpsv ?? '—'}</td><td class="n"><b>${r.tot}</b></td><td>${appr(r.tot)}</td></tr>`).join('')}</tbody></table>
+    <h3>Moyenne par critère</h3><table><thead><tr><th>Critère</th><th>Moyenne /4</th></tr></thead><tbody>${Object.keys(LBL).map(k => `<tr><td>${LBL[k]}</td><td class="n">${R.length ? (R.reduce((a, r) => a + r.sc.d[k], 0) / R.length).toFixed(1).replace('.', ',') : '—'}</td></tr>`).join('')}</tbody></table></section>`;
+  }
+  h += list.map(r => `<section class="pg">${ph('Fiche du groupe')}${detail(r)}</section>`).join('');
   $('print').innerHTML = h;
-  const name = summary ? 'HRCC - Rapport des resultats CP' : 'HRCC - Resultats ' + DB.people[keys[0]].n;
-  const old = document.title; document.title = name;
+  const old = document.title; document.title = summary ? 'HRCC - Atelier budget - rapport' : 'HRCC - Atelier budget - ' + gName(list[0].gid);
   setTimeout(() => { window.print(); document.title = old; }, 100);
 }
-$('pdfAll').onclick = () => { const R = rows(); if (!R.length) return alert('Aucun résultat à exporter.'); printIt(R.map(r => r.k), true); };
+$('pdfAll').onclick = () => { const R = rowsOf(); if (!R.length) return alert('Aucun budget à exporter.'); printIt(R, true); };
 
-// ---------- sauvegarde ----------
-$('bkOut').onclick = async () => {
-  const box = await seal(DB, KEY, SALT), blob = new Blob([JSON.stringify(box)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = 'hrcc-admin-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.hrcc'; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  showMsg('bkMsg', 'Sauvegarde téléchargée (chiffrée).', 'ok');
-};
-$('bkIn').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    const box = JSON.parse(await f.text()); if (box.app !== 'hrcc-admin') throw new Error('format');
-    const k = box.salt === b64e(SALT) ? KEY : await derive(prompt('Mot de passe de cette sauvegarde :') || '', b64d(box.salt));
-    const other = await open(box, k); let n = 0;
-    for (const [key, p] of Object.entries(other.people || {})) { const cur = DB.people[key] || {}; DB.people[key] = { ...cur, ...p, pos: p.pos || cur.pos, fin: p.fin || cur.fin }; n++; }
-    await save(); render(); showMsg('bkMsg', n + ' participant(s) importé(s) depuis la sauvegarde.', 'ok');
-  } catch (er) { showMsg('bkMsg', er.message === 'format' ? 'Ce fichier n’est pas une sauvegarde de l’espace admin.' : 'Impossible d’ouvrir la sauvegarde : mot de passe différent ?', 'bad'); }
-};
-$('wipeAll').onclick = async () => { if (!confirm('Effacer tous les résultats de cet appareil ? Cette action est définitive.')) return; DB.people = {}; await save(); render(); $('det').classList.add('hide'); };
-
-if (!window.crypto?.subtle) { $('lkTxt').textContent = 'Cette page doit être ouverte en https (par exemple sur GitHub Pages).'; }
-else showLock();
+// ---------- démarrage ----------
+if (!C.sheetUrl) { $('noUrl').classList.remove('hide'); $('lkForm').classList.add('hide'); }
+else if (KEY) load(true);
 }
 </script>
 </body>
